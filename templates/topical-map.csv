@@ -1,0 +1,3 @@
+id,title,type,section,parent,owner_query,query_network,intent,decision,reason,target,url,status,priority,business_value,entities,attributes,questions,unique_input,links_to,metrics
+main-service,TODO: page that carries the business,pillar,core,,TODO: main query,,commercial,create,TODO: why this deserves a page,,,planned,1,high,,,TODO: question a customer really asks,TODO: what you have that the current results do not,first-support-page: TODO: why the reader needs this link,
+first-support-page,TODO: page that helps the reader decide,support,outer,main-service,TODO: supporting query,,informational,create,TODO: why this is not a section of the main page,,,planned,2,medium,,,TODO: question this page answers,TODO,main-service: TODO: why the reader needs this link,

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucasFerrazSEO/topical-map-seo-geo/main/spec/topical-map.schema.json",
+  "spec_version": "1.0",
+  "map": {
+    "name": "Topical map of the subject topical map",
+    "source_context": "Open source repository that teaches how to plan a website with a topical map and offers a file format, a validator and worked examples. It sells nothing.",
+    "central_entity": "topical map (SEO)",
+    "audience": "SEO and GEO practitioners and content managers who need to decide which pages a site should have",
+    "language": "en",
+    "market": "Worldwide, search results read in the United States",
+    "updated": "2026-12-22",
+    "out_of_scope": [
+      {"topic": "Topographic maps", "reason": "The query topical map without SEO returns topographic maps. It is another subject."},
+      {"topic": "Topic Maps (ISO/IEC 13250)", "reason": "A knowledge representation standard with a similar name and a different purpose."},
+      {"topic": "Rank tracking and backlinks", "reason": "Neither helps to decide which pages the site should have."}
+    ]
+  },
+  "nodes": [
+    {
+      "id": "topical-map-guide", "title": "Topical map for SEO and GEO", "type": "pillar", "section": "core", "parent": null,
+      "owner_query": "topical map seo",
+      "query_network": ["what is a topical map in seo", "how to build a topical map", "topical mapping seo"],
+      "intent": "informational", "decision": "create",
+      "reason": "It is the subject of the repository, and no GitHub repository was among the 9 organic results read.",
+      "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["topical map", "topic cluster", "search intent"],
+      "attributes": ["definition", "parts", "steps", "limits"],
+      "questions": ["What is a topical map in SEO?", "How do I build a topical map?"],
+      "unique_input": "Open file format, validator and a table that says what the evidence supports and what it does not",
+      "links_to": [
+        {"to": "page-section-or-nothing", "reason": "The decision that comes right after the list of topics"},
+        {"to": "validator", "reason": "Checks the map the reader has just built"},
+        {"to": "topical-authority", "reason": "Answers whether covering more topics is worth it"}
+      ],
+      "metrics": [{"name": "GitHub repositories among the 9 organic results", "value": 0, "source": "Google United States, read through SerpApi", "date": "2026-12-22", "origin": "measured"}]
+    },
+    {
+      "id": "topical-map-example", "title": "Topical map example", "type": "support", "section": "core", "parent": "topical-map-guide",
+      "owner_query": "topical map example", "intent": "informational", "decision": "section", "target": "topical-map-guide",
+      "reason": "The same guide holds the first result for this query and for topical map seo. Three shared URLs is a borderline number, so the intent decided it: who asks for an example is learning the concept.",
+      "metrics": [{"name": "URLs shared with topical map seo", "value": 3, "source": "Comparison of the organic results of Google United States, read through SerpApi", "date": "2026-12-22", "origin": "derived"}]
+    },
+    {
+      "id": "topical-map-template", "title": "Topical map template", "type": "support", "section": "core", "parent": "topical-map-guide",
+      "owner_query": "topical map template", "intent": "informational", "decision": "section", "target": "topical-map-guide",
+      "reason": "The first result is the same guide again. The template is a file to download inside the guide, not another text.",
+      "metrics": [{"name": "URLs shared with topical map seo", "value": 3, "source": "Comparison of the organic results of Google United States, read through SerpApi", "date": "2026-12-22", "origin": "derived"}]
+    },
+    {
+      "id": "topical-map-alone", "title": "Topical map", "type": "support", "section": "outer", "parent": null,
+      "owner_query": "topical map", "intent": "navigational", "decision": "skip",
+      "reason": "Google understands topographic map. The organic results are map viewers, such as the one from USGS, and none is about SEO.",
+      "metrics": [{"name": "URLs shared with topical map seo", "value": 0, "source": "Comparison of the organic results of Google United States, read through SerpApi", "date": "2026-12-22", "origin": "derived"}]
+    },
+    {
+      "id": "topical-map-generator", "title": "Topical map generator", "type": "support", "section": "core", "parent": "topical-map-guide",
+      "owner_query": "topical map generator", "intent": "transactional", "decision": "skip",
+      "reason": "Who searches for this wants a tool that writes the map. The repository has a validator, not a generator, so the page would disappoint the visitor."
+    },
+    {
+      "id": "page-section-or-nothing", "title": "Page, section or nothing", "type": "cluster", "section": "core", "parent": "topical-map-guide",
+      "owner_query": "when to create a new page seo",
+      "query_network": ["one page or two pages for similar keywords"],
+      "intent": "informational", "decision": "create",
+      "reason": "It is a separate decision with its own steps, used every time a topic appears after the map is ready.",
+      "status": "published", "priority": 2, "business_value": "high",
+      "entities": ["search intent", "SERP overlap", "keyword cannibalization"],
+      "questions": ["When does a topic deserve its own page?", "Can one page rank for several queries?"],
+      "unique_input": "Decision tree with the reason recorded in the file and real decisions taken in this map",
+      "links_to": [{"to": "topical-map-guide", "reason": "Shows where this decision fits in the whole plan"}, {"to": "keyword-clustering", "reason": "How to measure the overlap that the decision uses"}]
+    },
+    {
+      "id": "keyword-clustering", "title": "Keyword clustering with SERP overlap", "type": "support", "section": "outer", "parent": "page-section-or-nothing",
+      "owner_query": "keyword clustering", "intent": "informational", "decision": "create",
+      "reason": "A technique with its own tools and a different search. It feeds the decision but does not replace it.",
+      "status": "planned", "priority": 4, "business_value": "medium",
+      "entities": ["SERP overlap", "Jaccard index"],
+      "questions": ["How many shared URLs mean the same page?"],
+      "unique_input": "Test with real result pages, including a borderline case",
+      "links_to": [{"to": "page-section-or-nothing", "reason": "Turns the group of queries into a decision"}]
+    },
+    {
+      "id": "validator", "title": "Topical map validator", "type": "cluster", "section": "core", "parent": "topical-map-guide",
+      "owner_query": "topical map validator", "intent": "transactional", "decision": "create",
+      "reason": "It is the tool the repository really offers.",
+      "status": "published", "priority": 2, "business_value": "high",
+      "entities": ["JSON Schema", "command line interface"],
+      "questions": ["How do I find duplicated pages in a topical map?"],
+      "unique_input": "Free tool with documented rules and no API key",
+      "links_to": [{"to": "topical-map-guide", "reason": "Explains the concepts behind each rule"}]
+    },
+    {
+      "id": "topical-authority", "title": "What the evidence says about topical authority", "type": "cluster", "section": "outer", "parent": "topical-map-guide",
+      "owner_query": "topical authority",
+      "query_network": ["what does topical authority mean in seo"],
+      "intent": "informational", "decision": "create",
+      "reason": "A concept with its own searches and with contradictory studies that need room.",
+      "status": "published", "priority": 3, "business_value": "medium",
+      "entities": ["topical authority", "topic authority (Google News system)"],
+      "questions": ["Does Google measure topical authority?", "Does covering more topics bring AI citations?"],
+      "unique_input": "Table of claims with source, level of evidence and limits",
+      "links_to": [{"to": "topical-map-guide", "reason": "Applies the conclusion to the plan of the site"}, {"to": "query-fan-out", "reason": "Explains the mechanism behind the AI studies"}]
+    },
+    {
+      "id": "query-fan-out", "title": "Query fan-out in a topical map", "type": "support", "section": "outer", "parent": "topical-authority",
+      "owner_query": "query fan-out seo", "intent": "informational", "decision": "create",
+      "reason": "Many people read fan-out as a list of pages to create, which Google treats as abuse when the goal is to manipulate results.",
+      "status": "published", "priority": 3, "business_value": "medium",
+      "entities": ["query fan-out", "Google AI Mode", "AI Overviews"],
+      "questions": ["Should I create one page per fan-out query?"],
+      "unique_input": "Comparison of the site-level and page-level studies, which seem to contradict each other",
+      "links_to": [{"to": "page-section-or-nothing", "reason": "Where each fan-out question becomes a page, a section or nothing"}]
+    }
+  ]
+}

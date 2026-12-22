@@ -1,0 +1,14 @@
+rule,level,checks
+TM00,error,The file follows the format
+TM01,error,Each owner query belongs to one page
+TM02,error,Parents exist and do not form a cycle
+TM03,error,"Every number has a source, a date and an origin"
+TM04,error,"Merge, section and skip say why, and where the content goes"
+TM05,error,Links point to nodes that are pages
+TM06,warning,Child pages receive at least one link
+TM07,warning,Outer pages lead to a core page
+TM08,warning,New pages have something of their own to say
+TM09,warning,Sibling pages do not own nearly the same query
+TM10,warning,The map says what it leaves out
+TM11,warning,A query is not claimed by two pages
+TM12,warning,Pages list the questions they answer

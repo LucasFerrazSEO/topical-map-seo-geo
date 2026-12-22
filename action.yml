@@ -1,0 +1,26 @@
+name: Validate topical map
+description: Checks a topical map file for duplicated owner queries, orphan pages, broken links and numbers without a source.
+author: Lucas Ferraz
+branding:
+  icon: map
+  color: blue
+inputs:
+  map:
+    description: Path of the map (.json or .csv). Separate several paths with spaces.
+    required: true
+  strict:
+    description: Set to true to fail on warnings too.
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        MAPS: ${{ inputs.map }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        read -ra files <<< "$MAPS"
+        flags=()
+        if [ "$STRICT" = "true" ]; then flags+=(--strict); fi
+        python3 -m topicalmap validate --format github "${flags[@]}" -- "${files[@]}"

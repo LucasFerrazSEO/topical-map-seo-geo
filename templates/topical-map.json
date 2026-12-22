@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucasFerrazSEO/topical-map-seo-geo/main/spec/topical-map.schema.json",
+  "spec_version": "1.0",
+  "map": {
+    "name": "My topical map",
+    "source_context": "TODO: who publishes this site, what it offers and how it earns money",
+    "central_entity": "TODO: the one thing the whole site is about",
+    "audience": "TODO: who searches and what they need to decide",
+    "language": "en",
+    "market": "TODO: country, region or city",
+    "out_of_scope": [
+      {
+        "topic": "TODO: a topic you decided not to cover",
+        "reason": "TODO: why"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "main-service",
+      "title": "TODO: page that carries the business",
+      "type": "pillar",
+      "section": "core",
+      "parent": null,
+      "owner_query": "TODO: main query",
+      "query_network": [],
+      "intent": "commercial",
+      "decision": "create",
+      "reason": "TODO: why this deserves a page",
+      "status": "planned",
+      "priority": 1,
+      "business_value": "high",
+      "entities": [],
+      "attributes": [],
+      "questions": [
+        "TODO: question a customer really asks"
+      ],
+      "unique_input": "TODO: what you have that the current results do not",
+      "links_to": [
+        {
+          "to": "first-support-page",
+          "reason": "TODO: why the reader needs this link"
+        }
+      ],
+      "metrics": []
+    },
+    {
+      "id": "first-support-page",
+      "title": "TODO: page that helps the reader decide",
+      "type": "support",
+      "section": "outer",
+      "parent": "main-service",
+      "owner_query": "TODO: supporting query",
+      "query_network": [],
+      "intent": "informational",
+      "decision": "create",
+      "reason": "TODO: why this is not a section of the main page",
+      "status": "planned",
+      "priority": 2,
+      "business_value": "medium",
+      "entities": [],
+      "attributes": [],
+      "questions": [
+        "TODO: question this page answers"
+      ],
+      "unique_input": "TODO",
+      "links_to": [
+        {
+          "to": "main-service",
+          "reason": "TODO: why the reader needs this link"
+        }
+      ],
+      "metrics": []
+    }
+  ]
+}

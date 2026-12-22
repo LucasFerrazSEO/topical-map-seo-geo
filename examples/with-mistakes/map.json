@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucasFerrazSEO/topical-map-seo-geo/main/spec/topical-map.schema.json",
+  "spec_version": "1.0",
+  "map": {
+    "name": "Map with mistakes on purpose (fictional bike shop)",
+    "fictional": true,
+    "source_context": "Neighborhood bike shop that sells bicycles and repairs them in its own workshop",
+    "central_entity": "bicycle",
+    "audience": "People who commute by bicycle and need to buy or repair one nearby",
+    "language": "en",
+    "market": "Portland, Oregon",
+    "out_of_scope": []
+  },
+  "nodes": [
+    {
+      "id": "city-bikes", "title": "City bikes", "type": "pillar", "section": "core", "parent": null,
+      "owner_query": "city bike", "query_network": ["commuter bicycle"], "intent": "commercial", "decision": "create",
+      "questions": ["Which city bike fits my height?"], "unique_input": "Photos and measurements of the bikes in the shop",
+      "links_to": [{"to": "bike-insurance", "reason": "Protects the purchase"}],
+      "metrics": [{"name": "monthly searches", "value": 1000, "origin": "claimed"}]
+    },
+    {
+      "id": "commuter-bikes", "title": "Commuter bikes", "type": "pillar", "section": "core", "parent": null,
+      "owner_query": "City Bike", "intent": "commercial", "decision": "create",
+      "questions": ["What is a commuter bike?"], "unique_input": "", "links_to": []
+    },
+    {
+      "id": "flat-tire", "title": "How to fix a flat tire", "type": "support", "section": "outer", "parent": "repairs",
+      "owner_query": "fix flat bike tire", "query_network": ["commuter bicycle"], "intent": "informational", "decision": "create",
+      "questions": [], "unique_input": "Video recorded in the workshop", "links_to": []
+    },
+    {
+      "id": "flat-tire-road", "title": "How to fix a flat road bike tire", "type": "support", "section": "outer", "parent": "repairs",
+      "owner_query": "fix flat road bike tire", "intent": "informational", "decision": "create",
+      "questions": ["Is a road tire different?"], "unique_input": "Video recorded in the workshop", "links_to": []
+    },
+    {
+      "id": "bike-insurance", "title": "Bike insurance", "type": "support", "section": "outer", "parent": null,
+      "owner_query": "bike insurance", "intent": "commercial", "decision": "skip", "links_to": []
+    }
+  ]
+}

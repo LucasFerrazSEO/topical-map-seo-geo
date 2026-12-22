@@ -1,0 +1,6 @@
+id,title,type,section,parent,owner_query,query_network,intent,decision,reason,target,url,status,priority,business_value,entities,attributes,questions,unique_input,links_to,metrics
+city-bikes,City bikes,pillar,core,,city bike,commuter bicycle,commercial,create,,,,,,,,,Which city bike fits my height?,Photos and measurements of the bikes in the shop,bike-insurance: Protects the purchase,"[{""name"": ""monthly searches"", ""value"": 1000, ""origin"": ""claimed""}]"
+commuter-bikes,Commuter bikes,pillar,core,,City Bike,,commercial,create,,,,,,,,,What is a commuter bike?,,,
+flat-tire,How to fix a flat tire,support,outer,repairs,fix flat bike tire,commuter bicycle,informational,create,,,,,,,,,,Video recorded in the workshop,,
+flat-tire-road,How to fix a flat road bike tire,support,outer,repairs,fix flat road bike tire,,informational,create,,,,,,,,,Is a road tire different?,Video recorded in the workshop,,
+bike-insurance,Bike insurance,support,outer,,bike insurance,,commercial,skip,,,,,,,,,,,,
