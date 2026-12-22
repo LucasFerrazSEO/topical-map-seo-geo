@@ -159,7 +159,7 @@ Each factual claim in the guide points to an entry in the [evidence table](data/
 
 - **One page per variation is a risk.** Google says that creating separate content for every variation of a search, fan-out queries included, violates its spam policy when the main purpose is to manipulate rankings or AI responses ([EV-02](data/EVIDENCE.md#ev-02)).
 - **Broad coverage of the site goes along with more citations.** In a study of 42 maps by a software vendor, the correlation between ranked coverage and citations was 0.51 in AI Overviews and 0.33 in ChatGPT ([EV-10](data/EVIDENCE.md#ev-10)).
-- **Exhaustive coverage inside one page does not.** In another vendor study, highly relevant pages covering 26% to 50% of the subtopics were cited 38.2% of the time in ChatGPT, and those covering all of them, 34.0% ([EV-11](data/EVIDENCE.md#ev-11)).
+- **Covering every subtopic in one page does not.** In another vendor study, highly relevant pages covering 26% to 50% of the subtopics were cited 38.2% of the time in ChatGPT, and those covering all of them, 34.0% ([EV-11](data/EVIDENCE.md#ev-11)). Most queries in that study had only two subtopics, so it does not measure long guides.
 
 The last two seem to disagree, but one measures the site and the other measures the page. Read together, they suggest spreading coverage across focused pages. That is an interpretation based on correlations, and [chapter 9](docs/en/09-what-the-evidence-supports.md) discusses its limits.
 

@@ -47,11 +47,13 @@ Dois estudos parecem discordar. Um associa cobertura ampla a mais citações. O 
 | Pergunta | Sites que ranqueiam para mais temas de um mapa recebem mais citações em IA? | Entre páginas muito relevantes para a busca, cobrir mais subtemas acompanha mais citações? |
 | Resultado | Correlações de 0,51 no AI Overviews, 0,48 no AI Mode, 0,36 no Gemini e 0,33 no ChatGPT | 38,2% citadas com 26% a 50% dos subtemas, 34,0% citadas com 100% |
 | Sistemas | Quatro | Só o ChatGPT |
-| Principal limite | Não mostra causa, e quem publicou vende software de topical map | Um só produto, e quem publicou vende software de conteúdo |
+| Principal limite | Não mostra causa, e quem publicou vende software de topical map | Um só produto, quase sempre só dois subtemas por busca, e quem publicou vende software de conteúdo |
 
 Um site pode cobrir um assunto inteiro com páginas que cobrem, cada uma, uma parte dele. Os dois resultados podem ser verdadeiros ao mesmo tempo.
 
 Daí vem o conselho que atravessa este guia, que é distribuir a cobertura entre páginas com foco. **Essa é uma interpretação deste repositório.** Ela junta duas correlações medidas por empresas diferentes, com amostras diferentes e unidades diferentes. Nenhum estudo da tabela testou a combinação.
+
+O estudo por página também é mais estreito do que o resumo que circula dele. Nele, 88,6% das buscas geraram exatamente duas buscas de fan-out, então cobrir todas costumava ser responder a duas perguntas. Ele não mostra que guias longos perdem citações.
 
 Outras duas explicações continuam em aberto. Marcas conhecidas podem ranquear para mais temas e ser mais citadas por serem conhecidas. E a diferença entre 38,2% e 34,0% é pequena, então não justifica cortar conteúdo que os leitores usam.
 

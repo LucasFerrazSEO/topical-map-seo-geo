@@ -47,11 +47,13 @@ Two studies look as if they disagree. One associates broad coverage with more ci
 | Question | Do sites that rank for more topics of a map receive more AI citations? | Among pages highly relevant to the query, does covering more subtopics go with more citations? |
 | Result | Correlations of 0.51 in AI Overviews, 0.48 in AI Mode, 0.36 in Gemini and 0.33 in ChatGPT | 38.2% cited with 26% to 50% of the subtopics, 34.0% cited with 100% |
 | Systems | Four | ChatGPT only |
-| Main limit | It does not show cause, and the publisher sells topical map software | One product, and the publisher sells content software |
+| Main limit | It does not show cause, and the publisher sells topical map software | One product, usually only two subtopics per query, and the publisher sells content software |
 
 A site can cover a whole subject with pages that each cover a part of it. Both results are possible at the same time.
 
 From there comes the advice that runs through this guide, which is to distribute the coverage among focused pages. **This is an interpretation of this repository.** It joins two correlations measured by different companies, with different samples and different units. No study in the table tested the combination.
+
+The page study is also narrower than its usual summary. In it, 88.6% of the queries generated exactly two fan-out queries, so covering all of them usually meant answering two questions. It does not show that long guides lose citations.
 
 Two other explanations remain open. Known brands may rank for more topics and be cited more for being known. And the difference between 38.2% and 34.0% is small, so it does not justify cutting content that readers use.
 

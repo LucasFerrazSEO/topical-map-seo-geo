@@ -163,7 +163,7 @@ Cada afirmación de hecho de la guía apunta a una entrada de la [tabla de evide
 
 - **Una página por variación es un riesgo.** Google dice que crear contenido separado para cada variación de una búsqueda, incluidas las de fan-out, infringe su política de spam cuando el objetivo principal es manipular posiciones o respuestas de IA ([EV-02](data/EVIDENCE.md#ev-02)).
 - **La cobertura amplia del sitio aparece junto a más citas.** En un estudio de un proveedor de software con 42 mapas, la correlación entre temas posicionados y citas fue de 0,51 en AI Overviews y de 0,33 en ChatGPT ([EV-10](data/EVIDENCE.md#ev-10)).
-- **La cobertura exhaustiva en una sola página, no.** En el estudio de otro proveedor, las páginas muy relevantes que cubrían del 26% al 50% de los subtemas fueron citadas el 38,2% de las veces en ChatGPT, y las que los cubrían todos, el 34,0% ([EV-11](data/EVIDENCE.md#ev-11)).
+- **Cubrir todos los subtemas en una sola página, no.** En el estudio de otro proveedor, las páginas muy relevantes que cubrían del 26% al 50% de los subtemas fueron citadas el 38,2% de las veces en ChatGPT, y las que los cubrían todos, el 34,0% ([EV-11](data/EVIDENCE.md#ev-11)). La mayoría de las búsquedas de ese estudio tenía solo dos subtemas, así que no mide guías largas.
 
 Los dos últimos parecen contradecirse, pero uno mide el sitio y el otro mide la página. Leídos juntos, sugieren repartir la cobertura entre páginas enfocadas. Es una interpretación basada en correlaciones, y el [capítulo 9](docs/en/09-what-the-evidence-supports.md) explica sus límites.
 

@@ -106,7 +106,7 @@
     "publisher": "AirOps",
     "year": "2026",
     "url": "https://www.airops.com/report/the-fan-out-effect-what-happens-between-a-query-and-a-citation",
-    "limits": "Page-level data, ChatGPT only. The publisher sells content software",
+    "limits": "Page-level data, ChatGPT only. In the study, 88.6% of the queries generated exactly two fan-out queries, so 100% usually means two subtopics, matched by subheading similarity. The publisher sells content software",
     "checked": "2026-12-22"
   },
   {

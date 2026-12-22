@@ -109,7 +109,7 @@ Among pages highly relevant to the main query, those covering 26% to 50% of fan-
 
 - **Level:** `vendor-study`
 - **Source:** [AirOps, 2026](https://www.airops.com/report/the-fan-out-effect-what-happens-between-a-query-and-a-citation)
-- **Limits:** Page-level data, ChatGPT only. The publisher sells content software
+- **Limits:** Page-level data, ChatGPT only. In the study, 88.6% of the queries generated exactly two fan-out queries, so 100% usually means two subtopics, matched by subheading similarity. The publisher sells content software
 - **Checked on:** 2026-12-22
 
 ## EV-12
