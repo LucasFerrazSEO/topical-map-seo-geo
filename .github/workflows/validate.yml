@@ -56,3 +56,13 @@ jobs:
           python-version: "3.13"
       - name: Source links still answer
         run: python scripts/check_links.py
+
+  published-action:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: LucasFerrazSEO/topical-map-seo-geo@v1
+        with:
+          map: examples/law-firm/map.json
+          strict: "true"
