@@ -158,5 +158,25 @@
     "url": "https://www.holisticseo.digital/seo-research-study/topical-map",
     "limits": "A working concept from case studies without a control group",
     "checked": "2026-12-22"
+  },
+  {
+    "id": "EV-17",
+    "claim": "Doorway abuse is when sites or pages are created to rank for specific, similar search queries and lead users to intermediate pages that are not as useful as the final destination",
+    "level": "official",
+    "publisher": "Google Search Central",
+    "year": "2026",
+    "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "limits": "Having pages for several cities is not abuse in itself. What counts is whether each one is useful",
+    "checked": "2026-12-22"
+  },
+  {
+    "id": "EV-18",
+    "claim": "Search Console leaves out anonymized queries, which are those not issued by more than a few dozen users over two to three months",
+    "level": "official",
+    "publisher": "Google Search Central",
+    "year": "2022",
+    "url": "https://developers.google.com/search/blog/2022/10/performance-data-deep-dive",
+    "limits": "The omitted queries still count in the totals of the chart when no query filter is applied",
+    "checked": "2026-12-22"
   }
 ]

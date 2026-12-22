@@ -1,0 +1,177 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucasFerrazSEO/topical-map-seo-geo/main/spec/topical-map.schema.json",
+  "spec_version": "1.0",
+  "map": {
+    "name": "Larkmat, a fictional studio software",
+    "fictional": true,
+    "source_context": "Software that handles class booking and membership billing for small yoga and pilates studios. It earns money from a monthly subscription that starts with a free trial.",
+    "central_entity": "Larkmat (studio management software)",
+    "audience": "Owners of yoga and pilates studios with one or two locations, and teachers who run their own classes",
+    "language": "en",
+    "market": "United States and Canada",
+    "out_of_scope": [
+      {"topic": "Software for gyms", "reason": "Gyms need door access control, and the product does not have it."},
+      {"topic": "Yoga poses and sequences", "reason": "Students search for them, and students do not buy studio software."},
+      {"topic": "How to open a studio", "reason": "The team has never opened one and has nothing of its own to add. The subject may return with a customer as author."}
+    ]
+  },
+  "nodes": [
+    {
+      "id": "home", "title": "Yoga studio software", "type": "pillar", "section": "core", "parent": null,
+      "owner_query": "yoga studio software", "query_network": ["yoga class scheduling software", "yoga studio booking system"],
+      "intent": "commercial", "decision": "improve",
+      "reason": "Most customers are yoga studios and scheduling is what they buy. The home page talks about growth and never shows the calendar.",
+      "url": "/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["Larkmat", "yoga studio", "class schedule"], "attributes": ["what the product does", "studio size it fits", "screens", "free trial"],
+      "questions": ["What does Larkmat do for a yoga studio?", "How does a student book a class?", "Which studios should choose another product?"],
+      "unique_input": "Real screens of a week in the calendar, from the class setup to the booking by the student",
+      "links_to": [
+        {"to": "membership-billing", "reason": "Second half of the product"},
+        {"to": "waitlist-and-no-shows", "reason": "Problem that makes owners look for software"},
+        {"to": "pilates-studios", "reason": "Pilates owners need to see equipment booking"},
+        {"to": "independent-teachers", "reason": "A teacher without a studio has another plan and another setup"},
+        {"to": "integrations", "reason": "The buyer checks the current tools before the trial"},
+        {"to": "benddesk-alternative", "reason": "Path for someone whoalready pays for another system"},
+        {"to": "pricing", "reason": "Last question before the trial"}
+      ]
+    },
+    {
+      "id": "class-scheduling", "title": "Class scheduling feature", "type": "support", "section": "core", "parent": "home",
+      "owner_query": "yoga class scheduling software", "intent": "commercial", "decision": "merge", "target": "home",
+      "url": "/features/class-scheduling/",
+      "reason": "Scheduling is the product, so a page about this feature is a second home page. The screens and the explanation move to the home page and the old URL is redirected."
+    },
+    {
+      "id": "membership-billing", "title": "Membership billing", "type": "cluster", "section": "core", "parent": "home",
+      "owner_query": "membership billing software for studios", "query_network": ["recurring payments for yoga studio", "class pack billing"],
+      "intent": "commercial", "decision": "improve",
+      "reason": "This feature is evaluated by itself, often by the person who does the accounting. The current page is a list of icons.",
+      "url": "/features/billing/", "status": "published", "priority": 2, "business_value": "high",
+      "entities": ["recurring payment", "class pack", "failed payment"], "attributes": ["types of plan", "transaction fee", "what happens when a card fails", "refund"],
+      "questions": ["What happens when the card of a member fails?", "Can I sell class packs and memberships together?"],
+      "unique_input": "The exact sequence of retries and messages the product sends after a failed payment",
+      "links_to": [
+        {"to": "quickbooks-integration", "reason": "Where the payments go after they are charged"},
+        {"to": "pricing", "reason": "Plan that includes billing"}
+      ]
+    },
+    {
+      "id": "waitlist-and-no-shows", "title": "Waitlist and late cancellations", "type": "cluster", "section": "core", "parent": "home",
+      "owner_query": "class waitlist software", "query_network": ["no show fee software for studios", "late cancellation fee automation"],
+      "intent": "commercial", "decision": "create",
+      "reason": "The owner searches for the problem before searching for a complete system. The product solves it with rules that need their own explanation.",
+      "status": "planned", "priority": 2, "business_value": "high",
+      "entities": ["waitlist", "late cancellation", "no-show fee"], "attributes": ["order of the waitlist", "cancellation window", "automatic fee", "exceptions"],
+      "questions": ["Who gets the place when someone cancels?", "Can I forgive a fee without changing the rule?"],
+      "unique_input": "Recording of a full class with a cancellation, from the notice to the new booking",
+      "links_to": [
+        {"to": "no-show-policy", "reason": "The studio needs a written rule before it turns on the fee"},
+        {"to": "membership-billing", "reason": "How the fee is charged"}
+      ]
+    },
+    {
+      "id": "no-show-policy", "title": "How to write a no-show policy", "type": "support", "section": "outer", "parent": "waitlist-and-no-shows",
+      "owner_query": "yoga studio no show policy", "query_network": ["studio cancellation policy example"],
+      "intent": "informational", "decision": "create",
+      "reason": "It is useful to a studio that uses any system, or none. The feature page would lose focus with a policy text inside it.",
+      "status": "planned", "priority": 3, "business_value": "medium",
+      "entities": ["cancellation policy", "no-show fee"], "attributes": ["notice period", "fee", "exceptions", "how to tell students"],
+      "questions": ["What should the policy say about a sick student?", "How do I announce a new fee to current members?"],
+      "unique_input": "Policies of three customers, published with their permission and with comments from the owners",
+      "links_to": [{"to": "waitlist-and-no-shows", "reason": "Apply the rule without charging by hand"}]
+    },
+    {
+      "id": "pilates-studios", "title": "Pilates studio software", "type": "cluster", "section": "core", "parent": "home",
+      "owner_query": "pilates studio software", "query_network": ["reformer pilates booking software"],
+      "intent": "commercial", "decision": "create",
+      "reason": "The work is different. The student books a numbered reformer and the owner blocks a machine under maintenance. The product has a setup just for this.",
+      "status": "planned", "priority": 1, "business_value": "high",
+      "entities": ["pilates studio", "reformer", "private session"], "attributes": ["booking by equipment", "private and group classes", "equipment out of use"],
+      "questions": ["Can a student choose the reformer?", "How do I block a reformer under maintenance?"],
+      "unique_input": "Room plan of a customer with the reformers numbered in the product",
+      "links_to": [
+        {"to": "membership-billing", "reason": "Packs of private sessions are billed in another way"},
+        {"to": "pricing", "reason": "Plan that includes booking by equipment"}
+      ]
+    },
+    {
+      "id": "hot-yoga-studios", "title": "Hot yoga studio software", "type": "support", "section": "core", "parent": "home",
+      "owner_query": "hot yoga studio software", "intent": "commercial", "decision": "skip",
+      "reason": "Nothing in the product changes for a hot yoga studio. The page would be the home page with one more word, and it would open the door to one page for each style."
+    },
+    {
+      "id": "independent-teachers", "title": "Booking app for independent teachers", "type": "cluster", "section": "core", "parent": "home",
+      "owner_query": "booking app for yoga teachers", "query_network": ["software for freelance yoga teacher"],
+      "intent": "commercial", "decision": "create",
+      "reason": "Another buyer, with another plan. A teacher has no front desk and no staff, and teaches in rooms that belong to others.",
+      "status": "planned", "priority": 3, "business_value": "medium",
+      "entities": ["independent yoga teacher", "rented room"], "attributes": ["plan for one teacher", "classes in several places", "setup time", "limits of the plan"],
+      "questions": ["Can I list classes in different places?", "What happens to my data if I open a studio later?"],
+      "unique_input": "Setup of a real teacher, from the account to the first booking, with the time of each step",
+      "links_to": [
+        {"to": "pricing", "reason": "Compare the plan for one teacher with the studio plan"},
+        {"to": "home", "reason": "Path for the teacher who is opening a studio"}
+      ]
+    },
+    {
+      "id": "integrations", "title": "Integrations", "type": "cluster", "section": "core", "parent": "home",
+      "owner_query": "larkmat integrations", "query_network": ["larkmat calendar sync"],
+      "intent": "navigational", "decision": "keep",
+      "reason": "The list is current and each item says what is synchronized. It is enough for the integrations that need no explanation.",
+      "url": "/integrations/", "status": "published", "priority": 5, "business_value": "medium",
+      "entities": ["Larkmat", "integration"], "attributes": ["tools connected", "data synchronized", "plan required"],
+      "questions": ["Which tools connect to Larkmat?", "Does the class schedule appear in my calendar?"],
+      "unique_input": "Date of the last test of each integration",
+      "links_to": [{"to": "quickbooks-integration", "reason": "The integration with the longest setup"}]
+    },
+    {
+      "id": "quickbooks-integration", "title": "QuickBooks integration", "type": "support", "section": "core", "parent": "integrations",
+      "owner_query": "yoga studio software with quickbooks integration", "query_network": ["larkmat quickbooks"],
+      "intent": "commercial", "decision": "create",
+      "reason": "It decides the purchase for someone who has an accountant, and the setup has choices that a line in a list cannot explain.",
+      "status": "planned", "priority": 2, "business_value": "high",
+      "entities": ["QuickBooks", "sales record", "refund"], "attributes": ["data sent", "data not sent", "frequency", "account for each type of sale"],
+      "questions": ["Which data goes to the accounting system?", "How do refunds appear?", "What does the integration not do?"],
+      "unique_input": "Table of each type of sale and the account where it is recorded, reviewed by the accountant of a customer",
+      "links_to": [
+        {"to": "membership-billing", "reason": "Origin of the sales that are sent"},
+        {"to": "integrations", "reason": "Other tools of the same studio"}
+      ]
+    },
+    {
+      "id": "calendar-sync", "title": "Calendar sync", "type": "support", "section": "core", "parent": "integrations",
+      "owner_query": "larkmat calendar sync", "intent": "navigational", "decision": "section", "target": "integrations",
+      "reason": "The integration is one switch in the settings. Two sentences explain it, and a page would be filled with text that nobody needs."
+    },
+    {
+      "id": "benddesk-alternative", "title": "BendDesk alternative", "type": "cluster", "section": "core", "parent": "home",
+      "owner_query": "benddesk alternative", "query_network": ["larkmat vs benddesk", "switch from benddesk"],
+      "intent": "commercial", "decision": "create",
+      "reason": "The reader already pays for a system and fears the change more than the price. BendDesk is a fictional competitor that many customers used before.",
+      "status": "planned", "priority": 1, "business_value": "high",
+      "entities": ["BendDesk", "Larkmat", "data migration"], "attributes": ["differences with the date they were checked", "what BendDesk does better", "data that can be moved", "time to migrate"],
+      "questions": ["What can I bring from BendDesk?", "Who should stay with BendDesk?", "Do my members have to enter their cards again?"],
+      "unique_input": "Migration steps written by the support team, with the problems found in past migrations",
+      "links_to": [
+        {"to": "membership-billing", "reason": "Active memberships are the hard part of the move"},
+        {"to": "pricing", "reason": "Compare the monthly cost"}
+      ]
+    },
+    {
+      "id": "larkmat-vs-benddesk", "title": "Larkmat vs BendDesk", "type": "support", "section": "core", "parent": "benddesk-alternative",
+      "owner_query": "larkmat vs benddesk", "intent": "commercial", "decision": "section", "target": "benddesk-alternative",
+      "reason": "The same two products compared for the same decision. A second table would need the same update each time BendDesk changes, and one of them would be forgotten."
+    },
+    {
+      "id": "pricing", "title": "Pricing", "type": "cluster", "section": "core", "parent": "home",
+      "owner_query": "larkmat pricing", "query_network": ["larkmat free trial"],
+      "intent": "transactional", "decision": "keep",
+      "reason": "The page shows every price, the limits of each plan and the transaction fee. Nothing is hidden behind a form.",
+      "url": "/pricing/", "status": "published", "priority": 5, "business_value": "high",
+      "entities": ["Larkmat", "subscription"], "attributes": ["price of each plan", "limits", "transaction fee", "cancellation"],
+      "questions": ["How much does Larkmat cost?", "What happens at the end of the free trial?"],
+      "unique_input": "Full price table with the transaction fee included",
+      "links_to": [{"to": "independent-teachers", "reason": "A teacher who opened the pricing page may need the smaller plan"}]
+    }
+  ]
+}

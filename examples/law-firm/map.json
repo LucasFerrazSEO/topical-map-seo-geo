@@ -1,0 +1,173 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucasFerrazSEO/topical-map-seo-geo/main/spec/topical-map.schema.json",
+  "spec_version": "1.0",
+  "map": {
+    "name": "Marlow Pike Employment Law, a fictional law firm",
+    "fictional": true,
+    "source_context": "Employment law firm with one office in Chicago and four attorneys. It represents workers only and earns money from the cases it accepts after a first consultation.",
+    "central_entity": "Marlow Pike Employment Law (law firm for workers)",
+    "audience": "Workers in the Chicago area who lost a job, are owed pay or have a problem with an employer and do not know the legal name of what happened",
+    "language": "en",
+    "market": "Chicago, Illinois",
+    "out_of_scope": [
+      {"topic": "Legal advice for employers", "reason": "The firm represents workers only. A page for employers would confuse both sides about whom the firm defends."},
+      {"topic": "Workplace injury claims", "reason": "The attorneys do not take these cases and refer them to another office."},
+      {"topic": "Summaries of new court rulings", "reason": "Other lawyers read them. A worker with a problem today cannot act on them."},
+      {"topic": "Letter and complaint templates to download", "reason": "The right wording depends on the case, and the firm does not want a reader to send a document that no attorney has read."}
+    ]
+  },
+  "nodes": [
+    {
+      "id": "employment-lawyer-chicago", "title": "Employment lawyers for workers in Chicago", "type": "pillar", "section": "core", "parent": null,
+      "owner_query": "employment lawyer for employees chicago", "query_network": ["employee rights attorney chicago", "lawyer to sue employer chicago"],
+      "intent": "transactional", "decision": "improve",
+      "reason": "The home page exists and never says which side the firm represents. Employers call by mistake and workers leave in doubt.",
+      "url": "/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["Marlow Pike Employment Law", "employment law", "Chicago"], "attributes": ["side represented", "types of case accepted", "attorneys", "office address"],
+      "questions": ["Does the firm represent workers or employers?", "Which cases does the firm accept?", "Who are the attorneys?"],
+      "unique_input": "List of the cases the firm accepts and refuses, written by the attorneys",
+      "links_to": [
+        {"to": "wrongful-termination", "reason": "Most common reason for the first call"},
+        {"to": "retaliation", "reason": "Path for someone whowas punished after speaking up"},
+        {"to": "unpaid-overtime", "reason": "Path for someone whostill has the job and is owed pay"},
+        {"to": "workplace-discrimination", "reason": "Path for someone whowas treated differently"},
+        {"to": "severance-review", "reason": "The reader has a document waiting for a signature"},
+        {"to": "case-evaluation", "reason": "Direct path for someone whoalready wants to talk"}
+      ]
+    },
+    {
+      "id": "wrongful-termination", "title": "Wrongful termination", "type": "cluster", "section": "core", "parent": "employment-lawyer-chicago",
+      "owner_query": "wrongful termination lawyer chicago", "query_network": ["fired for no reason chicago", "unfair dismissal lawyer chicago"],
+      "intent": "commercial", "decision": "improve",
+      "reason": "The page exists and opens with a legal definition. Readers need to recognize their own situation first.",
+      "url": "/wrongful-termination/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["wrongful termination", "employer", "employment contract"], "attributes": ["situations the firm looks for", "facts that change the value of a case", "documents to keep"],
+      "questions": ["How does an attorney tell an unfair firing from an unlawful one?", "Which facts change what a case may be worth?"],
+      "unique_input": "The questions the attorneys ask in the first call to separate the two situations",
+      "links_to": [
+        {"to": "retaliation", "reason": "Many readers find out here that the firing followed a complaint"},
+        {"to": "severance-review", "reason": "The employer may have handed over an agreement on the last day"},
+        {"to": "case-evaluation", "reason": "Only an attorney can say whether the facts make a case"}
+      ]
+    },
+    {
+      "id": "fired-for-no-reason", "title": "Fired for no reason", "type": "support", "section": "core", "parent": "wrongful-termination",
+      "owner_query": "fired for no reason chicago", "intent": "informational", "decision": "merge", "target": "wrongful-termination",
+      "url": "/blog/fired-for-no-reason/",
+      "reason": "An old blog post that tells the same story in the words of the worker. Those words belong at the top of the practice page, and two pages could end up giving two different legal answers."
+    },
+    {
+      "id": "settlement-calculator", "title": "Wrongful termination settlement calculator", "type": "support", "section": "core", "parent": "wrongful-termination",
+      "owner_query": "wrongful termination settlement calculator", "intent": "commercial", "decision": "skip",
+      "reason": "No form can weigh the facts of a case. The result would look like a promise made by the firm, and the attorneys would have to correct it in the first call."
+    },
+    {
+      "id": "retaliation", "title": "Retaliation at work", "type": "cluster", "section": "core", "parent": "employment-lawyer-chicago",
+      "owner_query": "workplace retaliation lawyer chicago", "query_network": ["fired after reporting harassment", "hours cut after complaint at work"],
+      "intent": "commercial", "decision": "create",
+      "reason": "The order of events is the heart of this type of case, so the page asks for a timeline that the termination page does not need.",
+      "status": "planned", "priority": 1, "business_value": "high",
+      "entities": ["retaliation", "internal complaint", "human resources"], "attributes": ["order of events", "forms of punishment besides firing", "proof of the complaint"],
+      "questions": ["What does retaliation look like when nobody was fired?", "What if the complaint was made only by voice?"],
+      "unique_input": "A blank timeline that the attorneys use to put complaint and punishment in order",
+      "links_to": [
+        {"to": "what-to-document", "reason": "Dates and messages are what the timeline needs"},
+        {"to": "case-evaluation", "reason": "An attorney reads the timeline with the worker"}
+      ]
+    },
+    {
+      "id": "fired-after-complaint", "title": "Fired after reporting harassment", "type": "support", "section": "core", "parent": "retaliation",
+      "owner_query": "fired after reporting harassment", "intent": "informational", "decision": "section", "target": "retaliation",
+      "reason": "It is the same problem described by someone who does not know the word retaliation. The section uses the words of the worker and introduces the legal name."
+    },
+    {
+      "id": "unpaid-overtime", "title": "Unpaid overtime", "type": "cluster", "section": "core", "parent": "employment-lawyer-chicago",
+      "owner_query": "unpaid overtime lawyer chicago", "query_network": ["employer not paying overtime chicago"],
+      "intent": "commercial", "decision": "keep",
+      "reason": "The page was reviewed by an attorney this year, answers the questions of the first call and brings consultations.",
+      "url": "/unpaid-overtime/", "status": "published", "priority": 5, "business_value": "high",
+      "entities": ["overtime", "pay stub", "time record"], "attributes": ["records to gather", "jobs the firm sees most", "risk of raising the subject while employed"],
+      "questions": ["Can I ask about overtime while I still work there?", "What if the company kept no time record?"],
+      "unique_input": "Examples of the records that former clients managed to gather, without names",
+      "links_to": [
+        {"to": "retaliation", "reason": "Fear of punishment stops many workers from asking for the pay"},
+        {"to": "case-evaluation", "reason": "Next step with the records in hand"}
+      ]
+    },
+    {
+      "id": "workplace-discrimination", "title": "Workplace discrimination", "type": "cluster", "section": "core", "parent": "employment-lawyer-chicago",
+      "owner_query": "workplace discrimination lawyer chicago", "query_network": ["age discrimination lawyer chicago", "race discrimination at work chicago"],
+      "intent": "commercial", "decision": "create",
+      "reason": "The firm takes these cases and the site never mentions them.",
+      "status": "planned", "priority": 2, "business_value": "high",
+      "entities": ["discrimination", "coworker comparison"], "attributes": ["types of discrimination the firm handles", "how coworkers were treated", "comments and messages"],
+      "questions": ["How does an attorney compare my treatment with that of coworkers?", "Is one comment enough to look for a lawyer?"],
+      "unique_input": "Three situations rewritten from real consultations, with details changed and permission given",
+      "links_to": [
+        {"to": "pregnancy-at-work", "reason": "This reader is usually still employed and needs other steps"},
+        {"to": "what-to-document", "reason": "What to write down while the memory is fresh"},
+        {"to": "case-evaluation", "reason": "Next step for someone whorecognized the situation"}
+      ]
+    },
+    {
+      "id": "age-discrimination", "title": "Age discrimination", "type": "support", "section": "core", "parent": "workplace-discrimination",
+      "owner_query": "age discrimination lawyer chicago", "intent": "commercial", "decision": "section", "target": "workplace-discrimination",
+      "reason": "Today the attorneys would write the same steps and change only the type of discrimination. It becomes a page when the firm has its own cases to describe."
+    },
+    {
+      "id": "pregnancy-at-work", "title": "Pregnancy and work", "type": "support", "section": "core", "parent": "workplace-discrimination",
+      "owner_query": "pregnancy discrimination lawyer chicago", "query_network": ["employer refuses to change duties during pregnancy"],
+      "intent": "commercial", "decision": "create",
+      "reason": "The moment is different. This reader still has the job, wants to keep it and needs to know how to ask for a change before any dispute.",
+      "status": "planned", "priority": 3, "business_value": "medium",
+      "entities": ["pregnancy", "change of duties", "leave from work"], "attributes": ["how to ask in writing", "signs of trouble", "when to call"],
+      "questions": ["How do I ask for a change of duties?", "When should I call a lawyer if I still have the job?"],
+      "unique_input": "Conversation guide that the attorneys go through with workers who are still employed",
+      "links_to": [
+        {"to": "workplace-discrimination", "reason": "The wider subject, for someone whowas also treated differently in other ways"},
+        {"to": "case-evaluation", "reason": "Talk before the situation becomes a firing"}
+      ]
+    },
+    {
+      "id": "severance-review", "title": "Severance agreement review", "type": "cluster", "section": "core", "parent": "employment-lawyer-chicago",
+      "owner_query": "severance agreement review lawyer chicago", "query_network": ["should i sign a severance agreement"],
+      "intent": "transactional", "decision": "create",
+      "reason": "The reader holds a document and has little time. It is a service with a defined scope, and it may end without any dispute.",
+      "status": "planned", "priority": 1, "business_value": "high",
+      "entities": ["severance agreement", "release of claims"], "attributes": ["what the review includes", "time the firm takes", "fee", "clauses read first"],
+      "questions": ["What does the attorney check before I sign?", "How fast can the firm read my agreement?", "What does the review cost?"],
+      "unique_input": "Scope, fee and turnaround time of the review at the firm",
+      "links_to": [
+        {"to": "wrongful-termination", "reason": "The review may show that the firing itself deserves a look"},
+        {"to": "case-evaluation", "reason": "Where to send the document"}
+      ]
+    },
+    {
+      "id": "case-evaluation", "title": "What happens in the first consultation", "type": "cluster", "section": "core", "parent": "employment-lawyer-chicago",
+      "owner_query": "employment lawyer consultation chicago", "query_network": ["how much does an employment lawyer charge chicago", "how long do i have to sue my employer"],
+      "intent": "transactional", "decision": "create",
+      "reason": "Fear of the cost and of the employer finding out keeps workers from calling. The page answers both and explains when the firm says no.",
+      "status": "planned", "priority": 1, "business_value": "high",
+      "entities": ["legal consultation", "confidentiality", "legal fee"], "attributes": ["cost of the first call", "who answers", "how the firm charges", "reasons to refuse a case"],
+      "questions": ["Will my employer know that I called?", "How does the firm charge?", "Why should I ask about time limits right away?"],
+      "unique_input": "Step by step of the first call and the reasons why the firm turned cases down",
+      "links_to": [{"to": "what-to-document", "reason": "Preparation that makes the first call useful"}]
+    },
+    {
+      "id": "filing-deadlines", "title": "Deadlines to file a claim", "type": "support", "section": "core", "parent": "case-evaluation",
+      "owner_query": "how long do i have to sue my employer", "intent": "informational", "decision": "section", "target": "case-evaluation",
+      "reason": "The answer depends on the type of claim and on the dates of the case. A general page could lead a reader to give up or to wait, so the section says to ask an attorney now and shows which dates to bring."
+    },
+    {
+      "id": "what-to-document", "title": "What to write down before you call a lawyer", "type": "support", "section": "outer", "parent": "case-evaluation",
+      "owner_query": "what to document before talking to an employment lawyer", "query_network": ["how to document problems at work"],
+      "intent": "informational", "decision": "create",
+      "reason": "It serves a worker who is not ready to call, and it does not depend on the type of case.",
+      "status": "planned", "priority": 2, "business_value": "medium",
+      "entities": ["work diary", "pay stub", "company device"], "attributes": ["dates", "witnesses", "messages", "what not to take from the company"],
+      "questions": ["What should I write down after an incident?", "What should I ask a lawyer before copying anything from work?"],
+      "unique_input": "Checklist that the firm sends before every first call",
+      "links_to": [{"to": "case-evaluation", "reason": "Next step when the notes are ready"}]
+    }
+  ]
+}

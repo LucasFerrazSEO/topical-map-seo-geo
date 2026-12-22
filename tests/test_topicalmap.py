@@ -3,6 +3,7 @@ import copy
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -179,7 +180,60 @@ class Render(unittest.TestCase):
         self.assertEqual(sorted(n["id"] for _, n in render.walk(data)), ["bikes", "repair", "rust"])
 
 
+class Docs(unittest.TestCase):
+    """Relative links, anchors and evidence codes of every Markdown file."""
+
+    @staticmethod
+    def slugs(text):
+        found = set()
+        for title in re.findall(r"(?m)^#{1,6} (.+)$", re.sub(r"(?s)```.*?```", "", text)):
+            title = re.sub(r"[^\w\- ]", "", title.strip().lower())
+            found.add(title.replace(" ", "-"))
+        return found
+
+    def test_links(self):
+        texts = {}
+        for folder, names, files in os.walk(ROOT):
+            names[:] = [n for n in names if not n.startswith(".") or n == ".github"]
+            for name in files:
+                if name.endswith(".md"):
+                    path = os.path.join(folder, name)
+                    with open(path, encoding="utf-8") as handle:
+                        texts[os.path.normpath(path)] = handle.read()
+        self.assertGreater(len(texts), 20)
+        problems = []
+        for path, text in texts.items():
+            body = re.sub(r"(?s)```.*?```", "", text)
+            for link in re.findall(r"\]\(([^)\s]+)\)", body):
+                if re.match(r"[a-z]+:", link):
+                    continue
+                target, _, anchor = link.partition("#")
+                goal = os.path.normpath(os.path.join(os.path.dirname(path), target)) if target else path
+                if not os.path.exists(goal):
+                    problems.append("%s: %s does not exist" % (os.path.relpath(path, ROOT), link))
+                elif anchor and goal in texts and anchor not in self.slugs(texts[goal]):
+                    problems.append("%s: %s has no such heading" % (os.path.relpath(path, ROOT), link))
+            for label, anchor in re.findall(r"\[(EV-\d+)\]\([^)]*#(ev-\d+)\)", body):
+                if label.lower() != anchor:
+                    problems.append("%s: %s points to %s" % (os.path.relpath(path, ROOT), label, anchor))
+        self.assertEqual(problems, [])
+
+
 class Coverage(unittest.TestCase):
+    def test_numbers(self):
+        for text, value in (("310", 310), ("310.0", 310), ("9,5", 9), ("1,234", 1234),
+                            ("1.234", 1234), ("1 234 567", 1234567), ("", 0), (None, 0)):
+            self.assertEqual(reports._whole(text), value, text)
+
+    def test_same_url(self):
+        same = reports._same_url
+        self.assertTrue(same("/", "https://www.example.com/"))
+        self.assertTrue(same("/", "https://example.com"))
+        self.assertTrue(same("/a/", "https://example.com/a"))
+        self.assertTrue(same("http://example.com/a", "https://www.example.com/a/"))
+        self.assertFalse(same("/", "https://example.com/a/"))
+        self.assertFalse(same("https://example.com/a", "https://example.org/a"))
+
     def rows(self, text):
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, "gsc.csv")

@@ -1,0 +1,184 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucasFerrazSEO/topical-map-seo-geo/main/spec/topical-map.schema.json",
+  "spec_version": "1.0",
+  "map": {
+    "name": "Morning Ridge Coffee Gear, a fictional online store",
+    "fictional": true,
+    "source_context": "Online store that sells espresso machines, grinders and whole bean coffee for home use. It earns money from machines once and from beans every month.",
+    "central_entity": "Morning Ridge Coffee Gear (online coffee store)",
+    "audience": "People who make coffee at home, from the first machine to the replacement of an old one",
+    "language": "en",
+    "market": "United States",
+    "out_of_scope": [
+      {"topic": "Machines for coffee shops", "reason": "The store has no commercial models and no installation team."},
+      {"topic": "Coffee drink recipes", "reason": "They attract readers who already own everything they need, and the store has nothing of its own to add."},
+      {"topic": "Machine repair", "reason": "The store sells parts and does not repair. The manufacturer handles service."},
+      {"topic": "Capsule machines", "reason": "The store does not stock them."}
+    ]
+  },
+  "nodes": [
+    {
+      "id": "home", "title": "Coffee machines and beans for home", "type": "pillar", "section": "core", "parent": null,
+      "owner_query": "home coffee equipment store", "query_network": ["morning ridge coffee gear"],
+      "intent": "navigational", "decision": "improve",
+      "reason": "The home page shows only the promotion of the week. It has to send each visitor to the right category and say who runs the store.",
+      "url": "/", "status": "published", "priority": 2, "business_value": "medium",
+      "entities": ["Morning Ridge Coffee Gear"], "attributes": ["categories", "shipping area", "return policy", "contact"],
+      "questions": ["What does the store sell?", "Where does it ship?"],
+      "unique_input": "Photos of the test bench where the team tries each machine before listing it",
+      "links_to": [
+        {"to": "espresso-machines", "reason": "Main category"},
+        {"to": "coffee-grinders", "reason": "Second purchase of most machine buyers"},
+        {"to": "whole-bean-coffee", "reason": "Shortcut for customers who come back every month"},
+        {"to": "choose-espresso-machine", "reason": "Path for someone whodoes not know which machine to buy"}
+      ]
+    },
+    {
+      "id": "espresso-machines", "title": "Espresso machines", "type": "cluster", "section": "core", "parent": "home",
+      "owner_query": "home espresso machines", "query_network": ["buy espresso machine online", "espresso machines for home use"],
+      "intent": "transactional", "decision": "improve",
+      "reason": "The category exists as a bare grid. The shopper cannot compare two models without opening both.",
+      "url": "/espresso-machines/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["espresso machine", "portafilter", "boiler"], "attributes": ["price", "width", "heating time", "built-in grinder", "availability"],
+      "questions": ["Which machines are in stock now?", "What separates the models in each price range?"],
+      "unique_input": "Comparison table with width and heating time measured on the test bench",
+      "links_to": [
+        {"to": "narrow-espresso-machines", "reason": "The size of the counter eliminates most models at once"},
+        {"to": "brunavo-58", "reason": "Model that the store recommends for a first machine"},
+        {"to": "choose-espresso-machine", "reason": "Help for someone whoopened the category too early"}
+      ]
+    },
+    {
+      "id": "narrow-espresso-machines", "title": "Espresso machines for small counters", "type": "support", "section": "core", "parent": "espresso-machines",
+      "owner_query": "narrow espresso machine for small kitchen", "query_network": ["slim espresso machine", "compact espresso machine"],
+      "intent": "commercial", "decision": "create",
+      "reason": "A filter that deserves a page. The need changes the choice, several products meet it, and the store has measurements to publish.",
+      "status": "planned", "priority": 2, "business_value": "high",
+      "entities": ["espresso machine", "kitchen counter"], "attributes": ["width", "height with the lid open", "side clearance", "water tank position"],
+      "questions": ["How much counter space does each machine take in use?", "Which models fill the water tank from the front?"],
+      "unique_input": "Space in use measured by the team, with the lid open and the portafilter locked",
+      "links_to": [
+        {"to": "espresso-machines", "reason": "Return to the full range when size is not a limit"},
+        {"to": "machine-with-grinder", "reason": "One device or two is the next question about space"}
+      ]
+    },
+    {
+      "id": "red-espresso-machines", "title": "Red espresso machines", "type": "support", "section": "core", "parent": "espresso-machines",
+      "owner_query": "red espresso machine", "intent": "transactional", "decision": "skip",
+      "reason": "Color is a filter. It helps a shopper who is already in the category, but the list would show the same machines with nothing new to say about them. The filter stays in the store and gets no page in the plan."
+    },
+    {
+      "id": "brunavo-58", "title": "Brunavo 58 espresso machine", "type": "support", "section": "core", "parent": "espresso-machines",
+      "owner_query": "brunavo 58 espresso machine", "query_network": ["brunavo 58 review", "brunavo 58 white"],
+      "intent": "transactional", "decision": "improve",
+      "reason": "The page repeats the text of the manufacturer. It is the model for all product pages, so it is the first to receive data from the store.",
+      "url": "/products/brunavo-58/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["Brunavo 58", "portafilter"], "attributes": ["price", "colors", "dimensions", "heating time", "what is in the box", "warranty"],
+      "questions": ["What comes in the box?", "How long does it take to heat up?", "Who should choose another machine?"],
+      "unique_input": "Heating time and noise measured by the store, and the reasons given by customers who returned it",
+      "links_to": [
+        {"to": "coffee-grinders", "reason": "The machine has no grinder"},
+        {"to": "descale-espresso-machine", "reason": "Care that the buyer has to plan for"},
+        {"to": "brunavo-54", "reason": "Owners of the previous model check which parts still fit"}
+      ]
+    },
+    {
+      "id": "brunavo-58-white", "title": "Brunavo 58 in white", "type": "support", "section": "core", "parent": "brunavo-58",
+      "owner_query": "brunavo 58 white", "intent": "transactional", "decision": "merge", "target": "brunavo-58",
+      "url": "/products/brunavo-58-white/",
+      "reason": "Same machine, same price, another color. Two product pages split the reviews and show stock in two places. The color becomes an option of the main product page."
+    },
+    {
+      "id": "brunavo-54", "title": "Brunavo 54, discontinued model", "type": "support", "section": "core", "parent": "espresso-machines",
+      "owner_query": "brunavo 54 espresso machine", "query_network": ["brunavo 54 parts", "brunavo 54 manual", "brunavo 54 discontinued"],
+      "intent": "informational", "decision": "improve",
+      "reason": "The machine left the catalog and its owners still need the manual and the parts. The page loses the buy button, says that the model is discontinued and shows the replacement.",
+      "url": "/products/brunavo-54/", "status": "published", "priority": 3, "business_value": "medium",
+      "entities": ["Brunavo 54", "Brunavo 58", "gasket"], "attributes": ["status", "manual", "compatible parts", "replacement model"],
+      "questions": ["Is the Brunavo 54 still sold?", "Which parts of the Brunavo 58 fit the Brunavo 54?", "What changed in the new model?"],
+      "unique_input": "Table of parts tested by the store on both machines",
+      "links_to": [
+        {"to": "brunavo-58", "reason": "Replacement for someone whodoes not want to fix the old one"},
+        {"to": "descale-espresso-machine", "reason": "Maintenance that may keep the old machine working"}
+      ]
+    },
+    {
+      "id": "coffee-grinders", "title": "Coffee grinders", "type": "cluster", "section": "core", "parent": "home",
+      "owner_query": "coffee grinder for espresso at home", "query_network": ["burr coffee grinder", "electric coffee grinder"],
+      "intent": "transactional", "decision": "keep",
+      "reason": "The category has a comparison table, current stock and tested settings. It is the example the other categories should follow.",
+      "url": "/coffee-grinders/", "status": "published", "priority": 5, "business_value": "high",
+      "entities": ["coffee grinder", "burr"], "attributes": ["price", "type of burr", "noise", "number of settings"],
+      "questions": ["Which grinders are fine enough for espresso?"],
+      "unique_input": "Noise and grinding time measured on the test bench",
+      "links_to": [{"to": "grind-size", "reason": "First question after the grinder arrives"}]
+    },
+    {
+      "id": "whole-bean-coffee", "title": "Whole bean coffee", "type": "cluster", "section": "core", "parent": "home",
+      "owner_query": "whole bean coffee online", "query_network": ["whole bean espresso coffee", "decaf whole bean coffee"],
+      "intent": "transactional", "decision": "improve",
+      "reason": "The page does not show the roast date, which is what the returning customer asks before ordering.",
+      "url": "/coffee-beans/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["whole bean coffee", "roast level", "decaf coffee"], "attributes": ["roast date", "origin", "bag size", "delivery schedule"],
+      "questions": ["When was the coffee roasted?", "Which beans work in an espresso machine?", "Is there a decaf option?"],
+      "unique_input": "Roast date of the current batch and the settings that the team used to brew it",
+      "links_to": [{"to": "grind-size", "reason": "Each bag needs an adjustment at home"}]
+    },
+    {
+      "id": "decaf-beans", "title": "Decaf whole bean coffee", "type": "support", "section": "core", "parent": "whole-bean-coffee",
+      "owner_query": "decaf whole bean coffee", "intent": "transactional", "decision": "section", "target": "whole-bean-coffee",
+      "reason": "The search has its own goal, but the store sells only two decaf coffees. A category with two items gives no choice. Review the decision when the range grows."
+    },
+    {
+      "id": "choose-espresso-machine", "title": "How to choose an espresso machine", "type": "cluster", "section": "outer", "parent": "home",
+      "owner_query": "how to choose an espresso machine", "query_network": ["what to look for in an espresso machine"],
+      "intent": "informational", "decision": "create",
+      "reason": "The reader does not know the types yet. The category compares models, and the guide helps to discard entire types before that.",
+      "status": "planned", "priority": 2, "business_value": "high",
+      "entities": ["espresso machine", "boiler", "pressure"], "attributes": ["drinks made at home", "counter space", "time in the morning", "total budget with grinder"],
+      "questions": ["Which type of machine suits someone who makes milk drinks?", "What should I leave out of the budget at first?"],
+      "unique_input": "Reasons for return recorded by customer service, turned into questions to ask before buying",
+      "links_to": [
+        {"to": "espresso-machines", "reason": "Models in stock for someone whoalready knows the type"},
+        {"to": "machine-with-grinder", "reason": "The choice that changes the budget most"}
+      ]
+    },
+    {
+      "id": "machine-with-grinder", "title": "Built-in or separate grinder", "type": "support", "section": "outer", "parent": "choose-espresso-machine",
+      "owner_query": "espresso machine with built in grinder or separate", "intent": "informational", "decision": "create",
+      "reason": "A decision between two purchases. Neither of the two categories can answer it without favoring its own products.",
+      "status": "planned", "priority": 3, "business_value": "medium",
+      "entities": ["espresso machine", "coffee grinder"], "attributes": ["space", "total cost", "what happens when one part breaks"],
+      "questions": ["What do I lose if the built-in grinder breaks?", "When does a separate grinder make sense?"],
+      "unique_input": "The same beans brewed on both setups by the team, with photos and times",
+      "links_to": [
+        {"to": "espresso-machines", "reason": "Path for someone whochose a single device"},
+        {"to": "coffee-grinders", "reason": "Path for someone whochose two devices"}
+      ]
+    },
+    {
+      "id": "grind-size", "title": "Grind size for each brewing method", "type": "support", "section": "outer", "parent": "coffee-grinders",
+      "owner_query": "coffee grind size chart", "query_network": ["grind size for espresso"],
+      "intent": "informational", "decision": "create",
+      "reason": "The question arrives after the sale, with every new bag, and customer service answers it by email today.",
+      "status": "planned", "priority": 3, "business_value": "medium",
+      "entities": ["grind size", "extraction"], "attributes": ["setting on each grinder sold", "signs of too fine", "signs of too coarse"],
+      "questions": ["Which setting should I start with on my grinder?", "How do I know that the grind is too coarse?"],
+      "unique_input": "Starting setting for each grinder in the catalog, tested by the team",
+      "links_to": [
+        {"to": "whole-bean-coffee", "reason": "The setting depends on the beans"},
+        {"to": "coffee-grinders", "reason": "Next step for someone who sees that the current grinder is not fine enough"}
+      ]
+    },
+    {
+      "id": "descale-espresso-machine", "title": "How to descale an espresso machine", "type": "support", "section": "outer", "parent": "espresso-machines",
+      "owner_query": "how to descale an espresso machine", "intent": "informational", "decision": "create",
+      "reason": "One guide serves every machine sold, including the discontinued one. Repeating the steps on each product page would leave many versions to correct.",
+      "status": "planned", "priority": 4, "business_value": "low",
+      "entities": ["limescale", "descaling solution"], "attributes": ["warning signs", "steps", "differences between models"],
+      "questions": ["How do I know that the machine needs descaling?", "Which models have a descaling program?"],
+      "unique_input": "Photos of the process on the machines the store sells",
+      "links_to": [{"to": "brunavo-58", "reason": "Model used in the photos"}]
+    }
+  ]
+}

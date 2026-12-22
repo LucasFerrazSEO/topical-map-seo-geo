@@ -33,6 +33,23 @@ def outputs():
         rows = list(csv.DictReader(io.StringIO(text)))
         yield "data/%s.json" % name, json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
 
+    rows = list(csv.DictReader(io.StringIO(model.read_text(os.path.join(ROOT, "data", "evidence.csv")))))
+    lines = [NOTE.replace("map.json", "evidence.csv"), "# Evidence table", "",
+             "Every factual claim in the chapters points to one of these entries. The levels go from",
+             "official documentation to practitioner opinion, and each entry says what it does not prove.", "",
+             "| Level | Meaning |", "|---|---|",
+             "| `official` | Published by the search engine |",
+             "| `patent` | Patent or application. It does not prove use |",
+             "| `leak` | Leaked documentation. The use is unknown |",
+             "| `vendor-study` | Data published by a company that sells a related product |",
+             "| `practitioner` | Working concept or experience of a professional |", ""]
+    for row in rows:
+        lines += ["## %s" % row["id"], "", row["claim"] + ".", "",
+                  "- **Level:** `%s`" % row["level"],
+                  "- **Source:** [%s, %s](%s)" % (row["publisher"], row["year"], row["url"]),
+                  "- **Limits:** %s" % row["limits"], "- **Checked on:** %s" % row["checked"], ""]
+    yield "data/EVIDENCE.md", "\n".join(lines).rstrip("\n") + "\n"
+
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(("rule", "level", "checks"))

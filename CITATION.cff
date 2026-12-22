@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this method, format or software, please cite it as below."
+type: software
+title: "Topical Map for SEO and GEO: open method, file format, validator and examples"
+abstract: "Open method to plan the pages of a website with a topical map for SEO and Generative Engine Optimization: decision guide, JSON Schema, command line validator, worked examples, templates and an evidence table with sources and limits. English, Portuguese and Spanish."
+version: 1.0.0
+date-released: 2026-12-22
+authors:
+  - family-names: Ferraz
+    given-names: Lucas
+    orcid: "https://orcid.org/0009-0004-1265-7226"
+    website: "https://lucasferraz.com"
+license: [CC-BY-4.0, MIT]
+repository-code: "https://github.com/LucasFerrazSEO/topical-map-seo-geo"
+url: "https://lucasferraz.com"
+keywords:
+  - topical-map
+  - topical-authority
+  - semantic-seo
+  - topic-cluster
+  - content-strategy
+  - internal-linking
+  - query-fan-out
+  - seo
+  - generative-engine-optimization
+  - geo

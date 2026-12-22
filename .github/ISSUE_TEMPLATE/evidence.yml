@@ -1,0 +1,21 @@
+name: Evidence or correction
+description: A better source, a study that contradicts an entry or an error
+labels: [evidence]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry or file
+      placeholder: EV-11
+  - type: input
+    id: source
+    attributes:
+      label: Link to the original source
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What does it say, and what are the limits?
+    validations:
+      required: true

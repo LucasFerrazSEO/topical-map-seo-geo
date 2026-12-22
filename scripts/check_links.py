@@ -12,7 +12,7 @@ with open(os.path.join(ROOT, "data", "evidence.csv"), encoding="utf-8", newline=
     urls = sorted({row["url"] for row in csv.DictReader(handle) if row["url"]})
 gone = 0
 for url in urls:
-    request = urllib.request.Request(url, headers={"User-Agent": "topical-map-seo-geo link check"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; link-check/1.0)"})
     try:
         with urllib.request.urlopen(request, timeout=20) as answer:
             status = answer.status

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucasFerrazSEO/topical-map-seo-geo/main/spec/topical-map.schema.json",
+  "spec_version": "1.0",
+  "map": {
+    "name": "Quenverly Dental, a fictional local clinic",
+    "fictional": true,
+    "source_context": "Dental clinic with one office and three dentists. It earns money from appointments, mainly implants and clear aligners.",
+    "central_entity": "Quenverly Dental (dental clinic)",
+    "audience": "Adults who live or work near the office and need to choose a dentist or solve a pain today",
+    "language": "en",
+    "market": "Austin, Texas",
+    "out_of_scope": [
+      {"topic": "Pediatric dentistry", "reason": "The clinic does not treat children under 12."},
+      {"topic": "News about dentistry", "reason": "It brings readers from everywhere and none of them can book."},
+      {"topic": "Dental school and careers", "reason": "Another audience with another goal."}
+    ]
+  },
+  "nodes": [
+    {
+      "id": "dentist-austin", "title": "Dentist in Austin", "type": "pillar", "section": "core", "parent": null,
+      "owner_query": "dentist in austin", "query_network": ["dental clinic austin", "dentist near downtown austin"],
+      "intent": "transactional", "decision": "improve",
+      "reason": "The home page already exists and is the page that presents the clinic. It lacks the names of the dentists and the opening hours.",
+      "url": "/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["Quenverly Dental", "Austin"], "attributes": ["address", "opening hours", "dentists", "accepted insurance"],
+      "questions": ["Where is the clinic and when is it open?", "Who are the dentists?"],
+      "unique_input": "Real photos of the office and the license number of each dentist",
+      "links_to": [
+        {"to": "dental-implants", "reason": "Main treatment of the clinic"},
+        {"to": "clear-aligners", "reason": "Second main treatment"},
+        {"to": "teeth-whitening", "reason": "Frequent first visit"},
+        {"to": "emergency-dentist", "reason": "Who is in pain needs the shortest path"},
+        {"to": "insurance-and-payment", "reason": "Question asked before booking"}
+      ]
+    },
+    {
+      "id": "dental-implants", "title": "Dental implants", "type": "cluster", "section": "core", "parent": "dentist-austin",
+      "owner_query": "dental implants austin", "query_network": ["dental implant cost austin", "single tooth implant"],
+      "intent": "commercial", "decision": "create",
+      "reason": "Treatment with its own decision, price and dentist in charge.",
+      "status": "planned", "priority": 1, "business_value": "high",
+      "entities": ["dental implant", "crown", "bone graft"], "attributes": ["price range", "number of visits", "healing time", "who should not do it"],
+      "questions": ["How much does a dental implant cost at the clinic?", "How many visits does it take?", "Who cannot have an implant?"],
+      "unique_input": "Price range charged by the clinic and the sequence of visits explained by the dentist who performs the surgery",
+      "links_to": [
+        {"to": "implant-or-bridge", "reason": "The reader is still comparing solutions"},
+        {"to": "insurance-and-payment", "reason": "Payment decides this treatment"}
+      ]
+    },
+    {
+      "id": "implant-cost", "title": "Dental implant cost", "type": "support", "section": "core", "parent": "dental-implants",
+      "owner_query": "dental implant cost austin", "intent": "commercial", "decision": "section", "target": "dental-implants",
+      "reason": "Nobody decides on an implant without the price, and the clinic has a single price table. Two pages would split one answer."
+    },
+    {
+      "id": "implant-or-bridge", "title": "Implant or bridge", "type": "support", "section": "outer", "parent": "dental-implants",
+      "owner_query": "dental implant vs bridge", "intent": "informational", "decision": "create",
+      "reason": "The reader compares two treatments before choosing a clinic. The question is different from the one on the treatment page.",
+      "status": "planned", "priority": 3, "business_value": "medium",
+      "entities": ["dental implant", "dental bridge"], "attributes": ["durability", "effect on neighboring teeth", "price range"],
+      "questions": ["When is a bridge the better choice?"],
+      "unique_input": "Criteria the dentists of the clinic use to recommend one or the other",
+      "links_to": [{"to": "dental-implants", "reason": "Next step for who chose the implant"}]
+    },
+    {
+      "id": "clear-aligners", "title": "Clear aligners", "type": "cluster", "section": "core", "parent": "dentist-austin",
+      "owner_query": "clear aligners austin", "intent": "commercial", "decision": "create",
+      "reason": "Second source of revenue, with its own process and price.",
+      "status": "planned", "priority": 2, "business_value": "high",
+      "entities": ["clear aligner", "orthodontics"], "attributes": ["duration", "price range", "hours of use per day"],
+      "questions": ["How long does the treatment take?", "How many hours a day do I wear the aligners?"],
+      "unique_input": "Follow-up calendar used by the clinic",
+      "links_to": [{"to": "aligners-or-braces", "reason": "Main doubt before the first visit"}]
+    },
+    {
+      "id": "aligners-or-braces", "title": "Aligners or braces", "type": "support", "section": "outer", "parent": "clear-aligners",
+      "owner_query": "clear aligners vs braces for adults", "intent": "informational", "decision": "create",
+      "reason": "A comparison read by people who have not chosen a treatment yet.",
+      "status": "planned", "priority": 4, "business_value": "medium",
+      "entities": ["clear aligner", "braces"], "attributes": ["visibility", "cleaning", "limits of each method"],
+      "questions": ["Which cases do aligners not solve?"],
+      "unique_input": "Types of case the clinic refers to braces",
+      "links_to": [{"to": "clear-aligners", "reason": "Next step for who chose aligners"}]
+    },
+    {
+      "id": "teeth-whitening", "title": "Teeth whitening", "type": "cluster", "section": "core", "parent": "dentist-austin",
+      "owner_query": "teeth whitening austin", "intent": "commercial", "decision": "keep",
+      "reason": "The page exists, answers the main questions and brings appointments. Nothing to change now.",
+      "url": "/teeth-whitening/", "status": "published", "priority": 5, "business_value": "medium",
+      "entities": ["teeth whitening"], "attributes": ["price", "duration of the effect", "sensitivity"],
+      "questions": ["Does whitening hurt?"],
+      "unique_input": "Before and after photos of patients who signed an authorization",
+      "links_to": [{"to": "dentist-austin", "reason": "Booking details"}]
+    },
+    {
+      "id": "emergency-dentist", "title": "Emergency dentist", "type": "cluster", "section": "core", "parent": "dentist-austin",
+      "owner_query": "emergency dentist austin", "query_network": ["emergency dentist open saturday austin", "same day dentist austin"],
+      "intent": "transactional", "decision": "create",
+      "reason": "Urgent need, different page: phone first, hours and what to do on the way.",
+      "status": "planned", "priority": 1, "business_value": "high",
+      "entities": ["dental emergency"], "attributes": ["emergency hours", "phone", "cases seen on the same day"],
+      "questions": ["Is the clinic open on Saturday?", "What counts as a dental emergency?"],
+      "unique_input": "Real emergency hours and the cases the clinic does not treat",
+      "links_to": [{"to": "toothache-at-night", "reason": "What to do until the clinic opens"}, {"to": "after-extraction", "reason": "Care after the most common emergency procedure"}]
+    },
+    {
+      "id": "emergency-dentist-saturday", "title": "Dentist open on Saturday", "type": "support", "section": "core", "parent": "emergency-dentist",
+      "owner_query": "emergency dentist open saturday austin", "intent": "transactional", "decision": "merge", "target": "emergency-dentist",
+      "url": "/dentist-open-saturday/",
+      "reason": "An old page that repeats the emergency page and changes only the day of the week. Redirect it and keep the hours in one place."
+    },
+    {
+      "id": "toothache-at-night", "title": "Toothache at night", "type": "support", "section": "outer", "parent": "emergency-dentist",
+      "owner_query": "toothache at night what to do", "intent": "informational", "decision": "create",
+      "reason": "The person needs guidance now, before any appointment.",
+      "status": "planned", "priority": 3, "business_value": "medium",
+      "entities": ["toothache"], "attributes": ["warning signs", "what to avoid"],
+      "questions": ["When should I go to the hospital instead of the dentist?"],
+      "unique_input": "Guidance reviewed and signed by a dentist of the clinic",
+      "links_to": [{"to": "emergency-dentist", "reason": "Appointment as soon as the clinic opens"}]
+    },
+    {
+      "id": "after-extraction", "title": "Care after a tooth extraction", "type": "support", "section": "outer", "parent": "emergency-dentist",
+      "owner_query": "care after tooth extraction", "query_network": ["what to eat after tooth extraction"],
+      "intent": "informational", "decision": "create",
+      "reason": "Patients call the clinic to ask this. The page answers once and reception can send the link.",
+      "status": "planned", "priority": 2, "business_value": "low",
+      "entities": ["tooth extraction", "dry socket"], "attributes": ["first 24 hours", "food", "when to call"],
+      "questions": ["What can I eat on the first day?", "When should I call the clinic?"],
+      "unique_input": "The instruction sheet the clinic already gives to patients",
+      "links_to": [{"to": "emergency-dentist", "reason": "Where to go if something is wrong"}]
+    },
+    {
+      "id": "insurance-and-payment", "title": "Insurance and payment", "type": "support", "section": "core", "parent": "dentist-austin",
+      "owner_query": "dentist payment plans austin", "intent": "commercial", "decision": "create",
+      "reason": "The answer is the same for every treatment, so it lives on one page that the others link to.",
+      "status": "planned", "priority": 2, "business_value": "high",
+      "entities": ["dental insurance"], "attributes": ["accepted plans", "installments"],
+      "questions": ["Which insurance plans does the clinic accept?"],
+      "unique_input": "Updated list of plans accepted by the clinic",
+      "links_to": [{"to": "dentist-austin", "reason": "Booking details"}]
+    },
+    {
+      "id": "dentist-round-rock", "title": "Dentist in Round Rock", "type": "support", "section": "core", "parent": null,
+      "owner_query": "dentist in round rock", "intent": "transactional", "decision": "skip",
+      "reason": "The clinic has no office in Round Rock. The page would only repeat the Austin page with another city name."
+    }
+  ]
+}

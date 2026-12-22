@@ -1,0 +1,180 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucasFerrazSEO/topical-map-seo-geo/main/spec/topical-map.schema.json",
+  "spec_version": "1.0",
+  "map": {
+    "name": "Ostrander Vale Pumps, a fictional industrial manufacturer",
+    "fictional": true,
+    "source_context": "Manufacturer of process pumps with its own factory and test bench. It sells by quotation to food plants and chemical plants, and then sells spare parts for the pumps already installed.",
+    "central_entity": "Ostrander Vale Pumps (industrial pump manufacturer)",
+    "audience": "Process engineers, maintenance managers and purchasing teams of food and chemical plants",
+    "language": "en",
+    "market": "United States",
+    "out_of_scope": [
+      {"topic": "Pumps for homes, wells and swimming pools", "reason": "The factory does not make them, and a homeowner cannot use a quotation for an industrial pump."},
+      {"topic": "Repair of pumps from other brands", "reason": "The service team has drawings and parts for its own pumps and for no other brand."},
+      {"topic": "Exercises and exam questions about fluid mechanics", "reason": "Students look for them, and the site exists for people who specify or maintain a pump."},
+      {"topic": "Public price list", "reason": "The price depends on materials, seal, motor and flow. The quote page explains what changes it."}
+    ]
+  },
+  "nodes": [
+    {
+      "id": "process-pumps", "title": "Process pumps for food and chemical plants", "type": "pillar", "section": "core", "parent": null,
+      "owner_query": "industrial process pump manufacturer", "query_network": ["process pump manufacturer usa", "industrial pump supplier for food and chemical plants"],
+      "intent": "commercial", "decision": "improve",
+      "reason": "The home page exists and lists model names. It has to let the visitor choose by type of pump or by the liquid to be moved.",
+      "url": "/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["Ostrander Vale Pumps", "process pump"], "attributes": ["pump types", "industries served", "factory location", "lead time"],
+      "questions": ["Which types of pump does the company make?", "Where are the pumps built and tested?"],
+      "unique_input": "Photos of the factory and of the test bench where each pump runs before shipping",
+      "links_to": [
+        {"to": "sanitary-centrifugal-pumps", "reason": "Product line for thin liquids in food plants"},
+        {"to": "rotary-lobe-pumps", "reason": "Product line for thick products in food plants"},
+        {"to": "magnetic-drive-pumps", "reason": "Product line for chemical plants"},
+        {"to": "spare-parts", "reason": "Current customers arrive at the home page too and need a different path"},
+        {"to": "request-a-quote", "reason": "Path for the engineer who already has the data of the process"}
+      ]
+    },
+    {
+      "id": "sanitary-centrifugal-pumps", "title": "Sanitary centrifugal pumps", "type": "cluster", "section": "core", "parent": "process-pumps",
+      "owner_query": "sanitary centrifugal pump", "query_network": ["hygienic centrifugal pump", "food grade centrifugal pump", "stainless steel centrifugal pump"],
+      "intent": "commercial", "decision": "improve",
+      "reason": "The page exists with the title Series S, a name that a new buyer does not know. It needs the term engineers write in a specification.",
+      "url": "/products/series-s/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["centrifugal pump", "3-A Sanitary Standards", "clean-in-place"], "attributes": ["flow range", "head", "surface finish", "seal options", "connection types"],
+      "questions": ["What flow and head does the Series S cover?", "Can the pump be cleaned in place?", "Which liquids are too thick for a centrifugal pump?"],
+      "unique_input": "Performance curves measured on the test bench of the factory",
+      "links_to": [
+        {"to": "rotary-lobe-pumps", "reason": "Alternative when the product is too thick for this type"},
+        {"to": "npsh-calculation", "reason": "Check to make before choosing the size"},
+        {"to": "request-a-quote", "reason": "Next step once the size is known"}
+      ]
+    },
+    {
+      "id": "series-s-datasheet", "title": "Series S datasheet", "type": "support", "section": "core", "parent": "sanitary-centrifugal-pumps",
+      "owner_query": "ostrander vale series s pump datasheet", "intent": "navigational", "decision": "section", "target": "sanitary-centrifugal-pumps",
+      "reason": "Who looks for the datasheet wants the numbers of a model already found. The numbers go in a table on the product page, and the PDF stays there as a download."
+    },
+    {
+      "id": "stainless-steel-pumps", "title": "Stainless steel pumps", "type": "support", "section": "core", "parent": "sanitary-centrifugal-pumps",
+      "owner_query": "stainless steel centrifugal pump", "intent": "commercial", "decision": "merge", "target": "sanitary-centrifugal-pumps",
+      "url": "/stainless-steel-pumps/",
+      "reason": "An old page that shows the same Series S pumps sorted by material. Redirect it and state the steel grade in the table of the product page."
+    },
+    {
+      "id": "rotary-lobe-pumps", "title": "Rotary lobe pumps", "type": "cluster", "section": "core", "parent": "process-pumps",
+      "owner_query": "rotary lobe pump", "query_network": ["sanitary lobe pump", "positive displacement pump for food"],
+      "intent": "commercial", "decision": "create",
+      "reason": "A different working principle with its own selection criteria. Today the line appears in a PDF catalog and has no page.",
+      "status": "planned", "priority": 1, "business_value": "high",
+      "entities": ["rotary lobe pump", "positive displacement pump"], "attributes": ["viscosity range", "maximum particle size", "pressure", "rotor materials"],
+      "questions": ["When is a lobe pump a better fit than a centrifugal pump?", "What size of fruit piece can pass through it?"],
+      "unique_input": "Viscosity and speed table used by the engineers of the factory to select a model",
+      "links_to": [
+        {"to": "thick-food-pumps", "reason": "Shows the pump working with real products"},
+        {"to": "request-a-quote", "reason": "Next step once viscosity and flow are known"}
+      ]
+    },
+    {
+      "id": "magnetic-drive-pumps", "title": "Magnetic drive chemical pumps", "type": "cluster", "section": "core", "parent": "process-pumps",
+      "owner_query": "magnetic drive chemical pump", "query_network": ["sealless chemical pump", "mag drive pump for corrosive liquids"],
+      "intent": "commercial", "decision": "keep",
+      "reason": "The page already uses the term of the buyer, shows curves and materials, and explains the limits of the design.",
+      "url": "/products/magnetic-drive-pumps/", "status": "published", "priority": 5, "business_value": "high",
+      "entities": ["magnetic drive pump", "shaft seal"], "attributes": ["wetted materials", "temperature limit", "flow range", "dry running protection"],
+      "questions": ["Why choose a pump without a shaft seal?", "What happens if the pump runs dry?"],
+      "unique_input": "Cutaway photos of the pump and the operating limits written by the design team",
+      "links_to": [
+        {"to": "sulfuric-acid-pumps", "reason": "Most frequent application of this line"},
+        {"to": "pump-material-compatibility", "reason": "The material has to be chosen before the model"},
+        {"to": "request-a-quote", "reason": "Next step once liquid and temperature are known"}
+      ]
+    },
+    {
+      "id": "thick-food-pumps", "title": "Pumps for sauces and thick food products", "type": "support", "section": "core", "parent": "rotary-lobe-pumps",
+      "owner_query": "pump for thick sauces", "query_network": ["tomato paste transfer pump", "pump for mayonnaise", "pump for fruit filling"],
+      "intent": "commercial", "decision": "create",
+      "reason": "This buyer knows the product in the tank and does not know the type of pump. The question comes before the product line.",
+      "status": "planned", "priority": 2, "business_value": "high",
+      "entities": ["viscosity", "shear", "rotary lobe pump"], "attributes": ["viscosity of the product", "pieces in the product", "temperature", "cleaning method"],
+      "questions": ["Which pump moves a thick sauce without damaging it?", "What should I measure before asking for a quote?"],
+      "unique_input": "Results of trials that the factory runs with samples sent by food plants",
+      "links_to": [
+        {"to": "rotary-lobe-pumps", "reason": "Models and limits of the type recommended here"},
+        {"to": "request-a-quote", "reason": "Where the plant can send the data of the product or ask for a trial"}
+      ]
+    },
+    {
+      "id": "mayonnaise-pumps", "title": "Pumps for mayonnaise", "type": "support", "section": "core", "parent": "thick-food-pumps",
+      "owner_query": "pump for mayonnaise", "intent": "commercial", "decision": "section", "target": "thick-food-pumps",
+      "reason": "Mayonnaise uses the same pump and the same checks as other thick products. What changes is the care with shear, and that fits in one block."
+    },
+    {
+      "id": "sulfuric-acid-pumps", "title": "Pumps for sulfuric acid", "type": "support", "section": "core", "parent": "magnetic-drive-pumps",
+      "owner_query": "sulfuric acid transfer pump", "query_network": ["pump material for sulfuric acid"],
+      "intent": "commercial", "decision": "create",
+      "reason": "Concentration and temperature change the material of the pump, so this liquid has a decision of its own.",
+      "status": "planned", "priority": 2, "business_value": "high",
+      "entities": ["sulfuric acid", "magnetic drive pump", "corrosion"], "attributes": ["acid concentration", "temperature", "wetted materials", "secondary containment"],
+      "questions": ["Which pump material suits each concentration of sulfuric acid?", "What data does the factory need to confirm the material?"],
+      "unique_input": "Material that the factory specifies for each range of concentration and temperature, signed by its engineers",
+      "links_to": [
+        {"to": "magnetic-drive-pumps", "reason": "Models that can be built with the materials named here"},
+        {"to": "pump-material-compatibility", "reason": "For plants that move other liquids as well"}
+      ]
+    },
+    {
+      "id": "pump-material-compatibility", "title": "Chemical compatibility of pump materials", "type": "support", "section": "outer", "parent": "magnetic-drive-pumps",
+      "owner_query": "pump material chemical compatibility chart", "intent": "informational", "decision": "create",
+      "reason": "Engineers consult it while they write the specification, before they look at models.",
+      "status": "planned", "priority": 3, "business_value": "medium",
+      "entities": ["chemical compatibility", "wetted materials", "elastomer"], "attributes": ["liquid", "concentration", "temperature", "material of body and seals"],
+      "questions": ["Which parts of a pump touch the liquid?", "Why does temperature change the choice of material?"],
+      "unique_input": "Chart limited to the materials the factory builds with, plus notes from returned pumps",
+      "links_to": [
+        {"to": "magnetic-drive-pumps", "reason": "Pumps available in the materials of the chart"},
+        {"to": "sulfuric-acid-pumps", "reason": "Detailed case for the liquid that raises more questions"}
+      ]
+    },
+    {
+      "id": "npsh-calculation", "title": "How to calculate NPSH available", "type": "support", "section": "outer", "parent": "sanitary-centrifugal-pumps",
+      "owner_query": "npsh available calculation", "query_network": ["npsh available vs required", "pump cavitation causes"],
+      "intent": "informational", "decision": "create",
+      "reason": "A technical term with a task behind it. The engineer has to do this calculation before choosing the pump.",
+      "status": "planned", "priority": 3, "business_value": "medium",
+      "entities": ["net positive suction head", "cavitation", "vapor pressure"], "attributes": ["formula", "units", "worked example", "safety margin"],
+      "questions": ["What is the difference between NPSH available and NPSH required?", "How do I calculate NPSH available for a tank above the pump?"],
+      "unique_input": "Worked example with the curve of a Series S pump and the worksheet used by the sales engineers",
+      "links_to": [{"to": "sanitary-centrifugal-pumps", "reason": "Curves with the NPSH required by each model"}]
+    },
+    {
+      "id": "pump-glossary", "title": "Glossary of pump terms", "type": "support", "section": "outer", "parent": null,
+      "owner_query": "pump terminology", "intent": "informational", "decision": "skip",
+      "reason": "Short definitions without a task behind them would add nothing. Each term is explained on the page where the engineer needs it, and NPSH has its own page because it asks for a calculation."
+    },
+    {
+      "id": "spare-parts", "title": "Spare parts for Ostrander Vale pumps", "type": "cluster", "section": "core", "parent": "process-pumps",
+      "owner_query": "ostrander vale pump spare parts", "query_network": ["ostrander vale mechanical seal kit", "series s impeller replacement"],
+      "intent": "transactional", "decision": "create",
+      "reason": "The visitor already owns the pump and may have a line stopped. The page starts with the serial number and has nothing to sell about the pump itself.",
+      "status": "planned", "priority": 1, "business_value": "high",
+      "entities": ["mechanical seal", "impeller", "serial number"], "attributes": ["part number", "compatible models", "stock", "shipping time"],
+      "questions": ["Where is the serial number on the pump?", "Which parts should a plant keep in stock?"],
+      "unique_input": "Exploded drawings by serial number, with the part numbers of the factory",
+      "links_to": [{"to": "request-a-quote", "reason": "The same team answers requests for parts that are not in stock"}]
+    },
+    {
+      "id": "request-a-quote", "title": "Request a pump quote", "type": "support", "section": "core", "parent": "process-pumps",
+      "owner_query": "industrial pump quote", "query_network": ["industrial process pump price"],
+      "intent": "transactional", "decision": "improve",
+      "reason": "The form asks for a name and an email, so an engineer has to call back for the data of the process. The page should say what to prepare and what changes the price.",
+      "url": "/quote/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["quotation", "pump specification"], "attributes": ["data required", "factors that change the price", "response time", "files accepted"],
+      "questions": ["What information do I need for a quote?", "What changes the price of a process pump?"],
+      "unique_input": "The checklist that the sales engineers use to size a pump",
+      "links_to": [
+        {"to": "npsh-calculation", "reason": "Helps to fill in the field that is most often blank"},
+        {"to": "process-pumps", "reason": "For who still has to choose the type of pump"}
+      ]
+    }
+  ]
+}

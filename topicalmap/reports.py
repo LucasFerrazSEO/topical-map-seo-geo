@@ -17,7 +17,8 @@ COLUMNS = (
 
 
 def _whole(text):
-    digits = re.sub(r"\D", "", text or "")
+    # One or two digits after the last mark are decimals. Three are a thousands group.
+    digits = re.sub(r"\D", "", re.sub(r"[.,]\d{1,2}$", "", (text or "").strip()))
     return int(digits) if digits else 0
 
 
@@ -58,13 +59,12 @@ def read_gsc(path):
 
 
 def _same_url(first, second):
-    def clean(url):
-        return re.sub(r"^https?://(www\.)?", "", url.strip().lower()).split("#")[0].rstrip("/")
-    a, b = clean(first), clean(second)
-    if a == b:
-        return True
-    # The map may store only the path.
-    return any(x.startswith("/") and y.partition("/")[2] == x.strip("/") for x, y in ((a, b), (b, a)))
+    def split(url):
+        host, _, path = re.sub(r"^https?://(www\.)?", "", url.strip().lower()).split("#")[0].partition("/")
+        return host, path.strip("/")
+    (host_a, path_a), (host_b, path_b) = split(first), split(second)
+    # The map may store only the path, and then there is no host to compare.
+    return path_a == path_b and (not host_a or not host_b or host_a == host_b)
 
 
 def coverage(data, rows, minimum=10):

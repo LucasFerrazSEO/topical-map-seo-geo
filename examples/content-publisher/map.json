@@ -1,0 +1,168 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LucasFerrazSEO/topical-map-seo-geo/main/spec/topical-map.schema.json",
+  "spec_version": "1.0",
+  "map": {
+    "name": "Wren and Trowel, a fictional home gardening magazine",
+    "fictional": true,
+    "source_context": "Independent online magazine about growing food at home, with its own trial garden. It earns money from reader subscriptions and from advertising.",
+    "central_entity": "growing food at home",
+    "audience": "People in the United Kingdom who grow vegetables in a garden, on an allotment or on a balcony",
+    "language": "en-GB",
+    "market": "United Kingdom",
+    "out_of_scope": [
+      {"topic": "Garden design and landscaping", "reason": "The reader wants to hire a professional or plan a building job. The magazine teaches people to grow food."},
+      {"topic": "Celebrity gardens", "reason": "It brings visits for a day from people who do not grow anything."},
+      {"topic": "Farming and commercial growing", "reason": "Another scale, other rules and another reader."}
+    ]
+  },
+  "nodes": [
+    {
+      "id": "growing-vegetables", "title": "Growing vegetables at home", "type": "pillar", "section": "core", "parent": null,
+      "owner_query": "growing vegetables at home", "query_network": ["how to start a vegetable garden uk", "vegetable growing for beginners"],
+      "intent": "informational", "decision": "improve",
+      "reason": "The main guide exists as a list of the latest articles. It has to become a guide that takes a beginner from the soil to the first harvest.",
+      "url": "/vegetables/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["vegetable garden", "allotment"], "attributes": ["space needed", "light", "soil", "first crops", "time per week"],
+      "questions": ["What do I need to start growing vegetables?", "Which crops suit a first year?"],
+      "unique_input": "Plan of the first year of the trial garden, with what failed and why",
+      "links_to": [
+        {"to": "sowing-calendar", "reason": "The question after what to grow is when to sow it"},
+        {"to": "growing-tomatoes", "reason": "Crop that many beginners choose first"},
+        {"to": "vegetables-in-pots", "reason": "Path for readers without a garden"},
+        {"to": "making-compost", "reason": "Soil comes before the plants"},
+        {"to": "variety-trials", "reason": "Helps to choose the seeds"},
+        {"to": "subscribe", "reason": "The reader who follows the full guide is the one who may subscribe"}
+      ]
+    },
+    {
+      "id": "sowing-calendar", "title": "Vegetable sowing calendar", "type": "cluster", "section": "core", "parent": "growing-vegetables",
+      "owner_query": "vegetable sowing calendar uk", "query_network": ["when to sow vegetables uk", "what to sow in march"],
+      "intent": "informational", "decision": "create",
+      "reason": "The need comes back every year. One permanent address is reviewed before each season, with no year in the URL.",
+      "status": "planned", "priority": 1, "business_value": "high",
+      "entities": ["sowing", "last frost", "propagator"], "attributes": ["month", "crop", "indoors or outdoors", "region", "harvest month"],
+      "questions": ["What can I sow this month?", "How does the last frost change the dates?"],
+      "unique_input": "Sowing and frost dates recorded in the trial garden and sent in by subscribers from different regions",
+      "links_to": [
+        {"to": "growing-tomatoes", "reason": "Full guide of a crop that starts indoors"},
+        {"to": "vegetables-in-pots", "reason": "The dates also work for a balcony"},
+        {"to": "subscribe", "reason": "Subscribers receive the reminder of each month"}
+      ]
+    },
+    {
+      "id": "sow-in-march", "title": "What to sow in March", "type": "support", "section": "core", "parent": "sowing-calendar",
+      "owner_query": "what to sow in march", "intent": "informational", "decision": "section", "target": "sowing-calendar",
+      "reason": "The answer is one month of the calendar. Twelve pages would repeat the same introduction, and every correction would have to be made twice."
+    },
+    {
+      "id": "growing-tomatoes", "title": "How to grow tomatoes", "type": "cluster", "section": "core", "parent": "growing-vegetables",
+      "owner_query": "how to grow tomatoes uk", "query_network": ["growing tomatoes from seed", "tomato growing tips", "when to pinch out tomatoes"],
+      "intent": "informational", "decision": "improve",
+      "reason": "It is the most complete of three articles on the same subject, so it stays and receives what the other two have of their own.",
+      "url": "/how-to-grow-tomatoes/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["tomato", "cordon tomato", "bush tomato"], "attributes": ["sowing date", "spacing", "feeding", "pinching out", "harvest"],
+      "questions": ["When do I move tomatoes outdoors?", "Which tomato plants need pinching out?"],
+      "unique_input": "Photo diary of one season in the trial garden, from seed to harvest",
+      "links_to": [
+        {"to": "tomato-blight", "reason": "Problem that can end the season"},
+        {"to": "sowing-calendar", "reason": "Dates for the other crops"},
+        {"to": "variety-trials", "reason": "Results by variety for who is about to buy seeds"}
+      ]
+    },
+    {
+      "id": "tomato-tips-old", "title": "Ten tips for tomatoes", "type": "support", "section": "core", "parent": "growing-tomatoes",
+      "owner_query": "tomato growing tips", "intent": "informational", "decision": "merge", "target": "growing-tomatoes",
+      "url": "/ten-tips-for-tomatoes/",
+      "reason": "Most of the tips are already in the guide. Move the ones about watering, then redirect the URL."
+    },
+    {
+      "id": "tomatoes-beginners-old", "title": "Tomatoes for beginners", "type": "support", "section": "core", "parent": "growing-tomatoes",
+      "owner_query": "growing tomatoes for beginners", "intent": "informational", "decision": "merge", "target": "growing-tomatoes",
+      "url": "/tomatoes-for-beginners/",
+      "reason": "Another season, the same steps and the same reader. Move the photos of the seedlings, then redirect the URL."
+    },
+    {
+      "id": "tomato-blight", "title": "Tomato blight", "type": "support", "section": "outer", "parent": "growing-tomatoes",
+      "owner_query": "tomato blight", "query_network": ["brown patches on tomato leaves", "can you eat tomatoes with blight"],
+      "intent": "informational", "decision": "keep",
+      "reason": "The reader has a sick plant today and needs to identify the problem. It is another moment, and the page already answers it with photos.",
+      "url": "/tomato-blight/", "status": "published", "priority": 4, "business_value": "medium",
+      "entities": ["tomato blight", "Phytophthora infestans"], "attributes": ["signs", "weather that favours it", "what to do with the plant"],
+      "questions": ["How do I tell blight from other leaf problems?", "What do I do with an infected plant?"],
+      "unique_input": "Photos of the same plant on successive days, taken in the trial garden",
+      "links_to": [
+        {"to": "growing-tomatoes", "reason": "Spacing and watering that reduce the risk next season"},
+        {"to": "variety-trials", "reason": "Shows how each variety coped in the trial garden"}
+      ]
+    },
+    {
+      "id": "vegetables-in-pots", "title": "Vegetables to grow in pots", "type": "cluster", "section": "core", "parent": "growing-vegetables",
+      "owner_query": "vegetables to grow in pots", "query_network": ["balcony vegetable garden", "container vegetables uk"],
+      "intent": "informational", "decision": "create",
+      "reason": "Readers without a garden have other limits, such as pot size and daily watering. The main guide would have to answer everything twice.",
+      "status": "planned", "priority": 2, "business_value": "high",
+      "entities": ["container gardening", "potting compost"], "attributes": ["pot size by crop", "watering", "weight on a balcony", "light"],
+      "questions": ["What size of pot does each vegetable need?", "Which vegetables cope with a shaded balcony?"],
+      "unique_input": "Harvest weight per pot size, recorded by the team on a real balcony",
+      "links_to": [
+        {"to": "sowing-calendar", "reason": "When to start each crop"},
+        {"to": "peat-ban", "reason": "Explains the rules about the compost sold for pots"}
+      ]
+    },
+    {
+      "id": "making-compost", "title": "How to make compost at home", "type": "cluster", "section": "core", "parent": "growing-vegetables",
+      "owner_query": "how to make compost at home", "query_network": ["what can you put in a compost bin"],
+      "intent": "informational", "decision": "create",
+      "reason": "A job with its own steps that serves every crop. Each crop guide can link here and stay short.",
+      "status": "planned", "priority": 2, "business_value": "medium",
+      "entities": ["compost", "compost bin"], "attributes": ["materials", "proportion", "time", "signs that it is ready"],
+      "questions": ["What must stay out of the compost bin?", "How do I know the compost is ready?"],
+      "unique_input": "Temperature log and photos of two bins fed in different ways",
+      "links_to": [{"to": "growing-vegetables", "reason": "How to use the compost in the beds"}]
+    },
+    {
+      "id": "peat-ban", "title": "Peat compost rules in the UK", "type": "support", "section": "outer", "parent": "making-compost",
+      "owner_query": "peat compost ban uk", "query_network": ["is peat compost banned", "peat free compost rules"],
+      "intent": "informational", "decision": "create",
+      "reason": "A news subject that comes back with every announcement. One page keeps the current situation and a dated history, and each short news item links to it.",
+      "status": "planned", "priority": 3, "business_value": "medium",
+      "entities": ["peat", "peat-free compost"], "attributes": ["current rule", "date of the last check", "nations of the UK covered", "history"],
+      "questions": ["Can I still buy compost with peat?", "What changes for a home gardener?"],
+      "unique_input": "Dated history with a link to each official document, and notes from peat-free compost used in the trial garden",
+      "links_to": [
+        {"to": "making-compost", "reason": "Alternative that does not depend on the shop"},
+        {"to": "vegetables-in-pots", "reason": "Where the choice of compost matters more"}
+      ]
+    },
+    {
+      "id": "variety-trials", "title": "Vegetable variety trials", "type": "cluster", "section": "core", "parent": "growing-vegetables",
+      "owner_query": "vegetable variety trials uk", "query_network": ["tomato variety trial results", "blight resistant tomato varieties"],
+      "intent": "commercial", "decision": "create",
+      "reason": "It is what the magazine has and other sites cannot copy. The summary is open, and the full tables are the benefit of the subscription.",
+      "status": "planned", "priority": 1, "business_value": "high",
+      "entities": ["seed variety", "trial garden"], "attributes": ["variety", "yield", "disease", "taste notes", "method of the trial"],
+      "questions": ["How does the magazine test each variety?", "Which tomato varieties coped with blight in the trial?"],
+      "unique_input": "Results of the trial garden by variety and by year, with the method and the failures",
+      "links_to": [
+        {"to": "subscribe", "reason": "Where the reader gets the full tables"},
+        {"to": "growing-tomatoes", "reason": "How to grow the variety that was chosen"}
+      ]
+    },
+    {
+      "id": "mothers-day-flowers", "title": "Mother's Day flowers", "type": "support", "section": "outer", "parent": null,
+      "owner_query": "mothers day flowers delivery", "intent": "transactional", "decision": "skip",
+      "reason": "A popular search each spring, from people who want a bouquet delivered. The magazine does not sell flowers, and this visitor has no reason to come back or to subscribe."
+    },
+    {
+      "id": "subscribe", "title": "Subscribe to Wren and Trowel", "type": "support", "section": "core", "parent": "growing-vegetables",
+      "owner_query": "wren and trowel subscription", "query_network": ["wren and trowel membership price"],
+      "intent": "transactional", "decision": "improve",
+      "reason": "The page exists with a price and a button. It does not show what the subscriber receives nor how to cancel.",
+      "url": "/subscribe/", "status": "published", "priority": 1, "business_value": "high",
+      "entities": ["Wren and Trowel", "subscription"], "attributes": ["price", "what is included", "how to cancel", "sample issue"],
+      "questions": ["What do subscribers get that is not free?", "How do I cancel?"],
+      "unique_input": "A complete trial report open as a sample",
+      "links_to": [{"to": "variety-trials", "reason": "Shows the content behind the subscription before the reader pays"}]
+    }
+  ]
+}

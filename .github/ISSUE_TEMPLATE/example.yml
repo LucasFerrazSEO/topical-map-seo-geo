@@ -1,0 +1,16 @@
+name: Suggest an example
+description: An industry that is missing and what is hard about its map
+labels: [example]
+body:
+  - type: input
+    id: industry
+    attributes:
+      label: Industry
+    validations:
+      required: true
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Which topics look like pages and should not be, and why?
+    validations:
+      required: true
