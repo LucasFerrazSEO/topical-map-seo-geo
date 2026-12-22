@@ -151,7 +151,7 @@ warning TM07  flat-tire: following its links never reaches a core page
 Los campos y las reglas están en la [especificación](spec/SPEC.md) (en inglés). Para revisar el mapa en cada cambio, use la GitHub Action:
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 - uses: LucasFerrazSEO/topical-map-seo-geo@v1
   with:
     map: content/map.json
